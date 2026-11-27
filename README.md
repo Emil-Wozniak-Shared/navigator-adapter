@@ -17,6 +17,7 @@ make monitor   # see it on the host
 
 ## Docs
 
+* **[instruction.md](instruction.md): start here, step-by-step what to do**
 * [Architecture](docs/ARCHITECTURE.md): system, firmware stack, design decisions
 * [Wiring](docs/WIRING.md): TRRS → BlackPill, pull-ups, buttons
 * [Build & flash](docs/BUILD.md): commands, what setup touches, updating the modules
