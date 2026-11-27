@@ -57,7 +57,8 @@ Set `ext_buttons=False` if you don't want the three external buttons.
    it takes the force of plugging in the cable.
 4. External buttons: press 6×6 mm tact switches (stem Ø ≤ 3.5 mm, body ≤ 3.5 mm tall)
    into the lid sockets from below. Bend the legs flat or trim them, and solder wires:
-   B12 / B13 / B14 to one side, GND to the other.
+   B12 / B13 / B14 to one side, GND to the other. (The small case has three sockets;
+   B15 is used on the standalone base.)
 5. Put the KEY plunger into its hole from below, then press the lid on.
 
 Flash first (BOOT0 + NRST, see [docs/BUILD.md](../docs/BUILD.md)). Afterwards a
@@ -96,6 +97,23 @@ Size: **171 × 49.5 mm**. The body is 12 mm tall; the core stands 28.5 mm above 
   the flat face stops it sliding toward the bay.
 * The core's **flat face** (where its TRRS jacks are) opens straight into the cable bay.
   The simplified ZSA model has no jack holes, so the bay is left fully open on that side.
+
+### Buttons
+
+The four button sockets sit on the bay lid, **right behind the ball** (about 30 mm from
+its centre), two on each side. The centre strip stays free for the core's TRRS plug.
+Seen with the ball nearest to you:
+
+| Position | Pin | Action |
+| --- | --- | --- |
+| front-left  | B15 | left click |
+| front-right | B12 | right click |
+| back-left   | B13 | middle click |
+| back-right  | B14 | hold = drag-scroll |
+
+Change positions in `base_buttons`, or actions in `keymaps/default/keymap.c`. The wires go
+through the notch in the top of the partition (`wire_notch`) to the BlackPill. The
+onboard KEY (left click, bootmagic) is still reachable through the plunger at the back.
 
 ### Cable
 

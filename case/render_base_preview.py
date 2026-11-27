@@ -46,7 +46,11 @@ def main():
     fill(ax, bottom.project(), CASE)
     fill(ax, lid.slice(H + p["lid_t"] / 2), LID)
     fill(ax, core.slice(20), CORE)
-    finish(ax, "Top view: lid on, core crown (z = 20)", "x (mm)", "y (mm)")
+    for pin, what, dx, dy in p["base_buttons"]:
+        x, y = d["bay_x0"] + dx, yC + dy
+        ax.annotate(f"{pin}\n{what}", (x, y), (x + (14 if dx > 10 else 3), y + (6 if dy > 0 else -9)),
+                    fontsize=7, arrowprops=dict(arrowstyle="-", lw=0.5))
+    finish(ax, "Top view: lid on, core crown (z = 20); buttons right behind the ball", "x (mm)", "y (mm)")
 
     fig.suptitle(f"Navigator standalone base: {d['total_l']:.0f} × {d['Wc']:.1f} mm, body {H + p['lid_t']:.1f} mm tall, "
                  f"core top {core.bounding_box()[5]:.1f} mm", fontsize=12)

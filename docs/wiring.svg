@@ -101,7 +101,7 @@
   <line x1="760" y1="132" x2="790" y2="222" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
 
   <!-- ============ BlackPill ============ -->
-  <rect x="830" y="130" width="250" height="440" rx="10" fill="#1b1b1b" stroke="#000" stroke-width="2"/>
+  <rect x="830" y="130" width="250" height="470" rx="10" fill="#1b1b1b" stroke="#000" stroke-width="2"/>
   <text x="955" y="160" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">WeAct BlackPill v3.1</text>
   <text x="955" y="178" font-size="11" fill="#bbb" text-anchor="middle">STM32F411CEU6, use silkscreen labels</text>
 
@@ -110,9 +110,10 @@
     <rect x="826" y="263" width="10" height="14" fill="#e8c66a"/><text x="846" y="275" fill="#ffb347">B6</text><text x="874" y="275" font-size="11" font-weight="normal" fill="#aaa">I2C1 SCL</text>
     <rect x="826" y="323" width="10" height="14" fill="#e8c66a"/><text x="846" y="335" fill="#6fa8ff">B7</text><text x="874" y="335" font-size="11" font-weight="normal" fill="#aaa">I2C1 SDA</text>
     <rect x="826" y="383" width="10" height="14" fill="#e8c66a"/><text x="846" y="395" fill="#ddd">G (GND)</text>
-    <rect x="826" y="443" width="10" height="14" fill="#e8c66a"/><text x="846" y="455" fill="#ddd">B12</text>
-    <rect x="826" y="488" width="10" height="14" fill="#e8c66a"/><text x="846" y="500" fill="#ddd">B13</text>
-    <rect x="826" y="533" width="10" height="14" fill="#e8c66a"/><text x="846" y="545" fill="#ddd">B14</text>
+    <rect x="826" y="433" width="10" height="14" fill="#e8c66a"/><text x="846" y="445" fill="#ddd">B15</text>
+    <rect x="826" y="473" width="10" height="14" fill="#e8c66a"/><text x="846" y="485" fill="#ddd">B12</text>
+    <rect x="826" y="513" width="10" height="14" fill="#e8c66a"/><text x="846" y="525" fill="#ddd">B13</text>
+    <rect x="826" y="553" width="10" height="14" fill="#e8c66a"/><text x="846" y="565" fill="#ddd">B14</text>
   </g>
 
   <!-- onboard parts -->
@@ -139,33 +140,34 @@
 
   <!-- ============ Buttons ============ -->
   <g stroke="#222" stroke-width="2" fill="none">
-    <!-- B12 -->
-    <line x1="826" y1="450" x2="780" y2="450"/>
-    <circle cx="776" cy="450" r="3" fill="#222"/><circle cx="736" cy="450" r="3" fill="#222"/>
-    <line x1="736" y1="440" x2="776" y2="440"/><line x1="756" y1="440" x2="756" y2="432"/>
-    <line x1="733" y1="450" x2="700" y2="450"/>
-    <!-- B13 -->
-    <line x1="826" y1="495" x2="780" y2="495"/>
-    <circle cx="776" cy="495" r="3" fill="#222"/><circle cx="736" cy="495" r="3" fill="#222"/>
-    <line x1="736" y1="485" x2="776" y2="485"/><line x1="756" y1="485" x2="756" y2="477"/>
-    <line x1="733" y1="495" x2="700" y2="495"/>
-    <!-- B14 -->
-    <line x1="826" y1="540" x2="780" y2="540"/>
-    <circle cx="776" cy="540" r="3" fill="#222"/><circle cx="736" cy="540" r="3" fill="#222"/>
-    <line x1="736" y1="530" x2="776" y2="530"/><line x1="756" y1="530" x2="756" y2="522"/>
-    <line x1="733" y1="540" x2="700" y2="540"/>
-    <!-- common GND bus -->
-    <line x1="700" y1="450" x2="700" y2="575"/>
+    <line x1="826" y1="440" x2="780" y2="440"/>
+    <circle cx="776" cy="440" r="3" fill="#222"/><circle cx="736" cy="440" r="3" fill="#222"/>
+    <line x1="736" y1="430" x2="776" y2="430"/><line x1="756" y1="430" x2="756" y2="422"/>
+    <line x1="733" y1="440" x2="700" y2="440"/>
+    <line x1="826" y1="480" x2="780" y2="480"/>
+    <circle cx="776" cy="480" r="3" fill="#222"/><circle cx="736" cy="480" r="3" fill="#222"/>
+    <line x1="736" y1="470" x2="776" y2="470"/><line x1="756" y1="470" x2="756" y2="462"/>
+    <line x1="733" y1="480" x2="700" y2="480"/>
+    <line x1="826" y1="520" x2="780" y2="520"/>
+    <circle cx="776" cy="520" r="3" fill="#222"/><circle cx="736" cy="520" r="3" fill="#222"/>
+    <line x1="736" y1="510" x2="776" y2="510"/><line x1="756" y1="510" x2="756" y2="502"/>
+    <line x1="733" y1="520" x2="700" y2="520"/>
+    <line x1="826" y1="560" x2="780" y2="560"/>
+    <circle cx="776" cy="560" r="3" fill="#222"/><circle cx="736" cy="560" r="3" fill="#222"/>
+    <line x1="736" y1="550" x2="776" y2="550"/><line x1="756" y1="550" x2="756" y2="542"/>
+    <line x1="733" y1="560" x2="700" y2="560"/>
+    <line x1="700" y1="440" x2="700" y2="590"/>
   </g>
-  <use href="#gnd" x="700" y="575"/>
-  <text x="712" y="600" font-size="12" fill="#222">GND</text>
+  <use href="#gnd" x="700" y="590"/>
+  <text x="712" y="612" font-size="12" fill="#222">GND</text>
   <g font-size="12" fill="#333">
-    <text x="690" y="454" text-anchor="end">right click</text>
-    <text x="690" y="499" text-anchor="end">middle click</text>
-    <text x="690" y="544" text-anchor="end">hold = drag-scroll</text>
+    <text x="690" y="444" text-anchor="end">left click</text>
+    <text x="690" y="484" text-anchor="end">right click</text>
+    <text x="690" y="524" text-anchor="end">middle click</text>
+    <text x="690" y="564" text-anchor="end">hold = drag-scroll</text>
   </g>
-  <text x="560" y="575" font-size="11" fill="#777" text-anchor="middle">optional push buttons</text>
-  <text x="560" y="590" font-size="11" fill="#777" text-anchor="middle">(pin → switch → GND)</text>
+  <text x="560" y="595" font-size="11" fill="#777" text-anchor="middle">optional push buttons</text>
+  <text x="560" y="610" font-size="11" fill="#777" text-anchor="middle">(pin → switch → GND)</text>
 
   <!-- ============ Legend / warnings ============ -->
   <rect x="40" y="630" width="1160" height="110" rx="8" fill="#fdecea" stroke="#d62828" stroke-width="1.5"/>

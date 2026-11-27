@@ -102,6 +102,7 @@ firmware enables the internal pull-ups.
 | B12 | Right click (`MS_BTN2`) | |
 | B13 | Middle click (`MS_BTN3`) | |
 | B14 | Hold to drag-scroll (`DRAG_SCROLL`) | |
+| B15 | Left click (`MS_BTN1`) | Same as KEY. On the standalone base this is the front-left button next to the ball. |
 
 ## BlackPill notes
 

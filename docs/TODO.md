@@ -30,7 +30,7 @@ Legend: `[x]` done · `[ ]` open · **(blocker)** must be done before the Naviga
 
 - [ ] Wire the TRRS breakout to the BlackPill according to the confirmed table (series resistors while prototyping)
 - [ ] Pull-ups (if needed)
-- [ ] External buttons on B12/B13/B14 (optional; A0 KEY works alone)
+- [ ] External buttons on B15/B12/B13/B14 (left/right/middle/drag-scroll; optional, A0 KEY works alone)
 - [ ] Bench test without the Navigator: SCL/SDA idle high at 3.3 V, VCC pin at the expected voltage
 
 ## 3. Bring-up

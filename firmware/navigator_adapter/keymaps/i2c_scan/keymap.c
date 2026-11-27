@@ -18,7 +18,7 @@
 #define SCAN_INTERVAL_MS 2000
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
-    [0] = LAYOUT(MS_BTN1, MS_BTN2, MS_BTN3, KC_NO)
+    [0] = LAYOUT(MS_BTN1, MS_BTN2, MS_BTN3, KC_NO, MS_BTN1)
 };
 
 static bool     scl_pulled_up, sda_pulled_up;

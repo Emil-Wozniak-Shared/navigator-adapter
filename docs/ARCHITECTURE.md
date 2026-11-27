@@ -14,7 +14,7 @@ USB HID mouse. No host-side driver.
  │  PAW3805EK ──SPI── SC18IS606 I2C↔SPI bridge├────────┤ Adafruit 5764 ── BlackPill F411  ├────────┤ Linux  │
  │  (optical sensor)  I2C slave 0x28 (7-bit)  │ cable  │ TRRS breakout    I2C1 master     │  HID   │ hid-   │
  │                                            │        │                  PB6=SCL PB7=SDA │ mouse  │ generic│
- └────────────────────────────────────────────┘        │  buttons: A0 (onboard), B12–B14  │        └────────┘
+ └────────────────────────────────────────────┘        │  buttons: A0 (onboard), B12–B15  │        └────────┘
                                                        └──────────────────────────────────┘
 ```
 
@@ -79,7 +79,7 @@ build/                          firmware output (git-ignored)
 | `deferred_exec` enabled | The driver polls motion through `defer_exec()`. Without it, the build fails with an implicit-declaration error. |
 | I2C at 100 kHz to start | The TRRS cable is long, unshielded and has unknown pull-ups. We raise the speed once it works. |
 | Keyboard VID:PID `FEED:4E41` | Fine for a personal device. Don't reuse ZSA's VID. |
-| Direct-pin buttons A0/B12/B13/B14 | A0 is the BlackPill's onboard KEY button, so the build is testable with zero extra parts. |
+| Direct-pin buttons A0/B12–B15 | A0 is the BlackPill's onboard KEY button, so the build is testable with zero extra parts. B15 is a second left click for the button next to the ball on the standalone base. |
 
 ## Constraints / risks
 

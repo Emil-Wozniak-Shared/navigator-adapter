@@ -55,6 +55,16 @@ P.update(
     stop_t=1.6,
     fillet=3.0,           # rounding of the body outline
     feet=True, foot_d=8.5, foot_depth=0.8,   # recesses for stick-on rubber feet
+    # Buttons on the bay lid, right behind the ball: (pin, action, dx from the core face, dy
+    # from the centreline). +y is the user's left when the ball is nearest to you.
+    # The centre strip stays free: the core's TRRS plug comes out there.
+    base_buttons=(
+        ("B15", "left click",   7.0, 16.0),
+        ("B12", "right click",  7.0, -16.0),
+        ("B13", "middle click", 19.0, 13.0),
+        ("B14", "drag-scroll",  19.0, -13.0),
+    ),
+    wire_notch=(8.0, 5.0, 3.0),   # partition notch for button wires: y offset, width, depth
 )
 
 
@@ -165,6 +175,10 @@ def base_bottom(p, d, core_placed):
     jz = d["trrs_z0"] + p["trrs_t"] + p["trrs_jack_z"]
     body -= A.cyl_x(d["part_x"] - 1, d["yC"] - p["trrs_jack_y"], jz, p["trrs_end_wall"] + 2, p["trrs_hole_d"])
 
+    ny, nw, nd = p["wire_notch"]
+    body -= A.box(d["part_x"] - 1, d["yC"] + ny - nw / 2, H - nd, d["part_x"] + p["trrs_end_wall"] + 1,
+                  d["yC"] + ny + nw / 2, H + 1)
+
     if p["feet"]:
         fr = p["foot_d"] / 2 + 3
         cx = (d["core_x0"] + d["core_x1"]) / 2
@@ -189,8 +203,20 @@ def base_lid(p, d, core_placed):
             - full.offset(-p["wall"] - f - 1.2, JoinType.Round))
     ring ^= rect(d["bay_x0"] + 4, -1, d["part_x"] - 4, d["Wc"] + 1)
     lip = ring.extrude(p["lid_lip_h"]).translate([0, 0, H - p["lid_lip_h"]])
-    tray_lid = place_tray_part(A.lid(p, A.derived(p)), d)
-    return plate + lip + tray_lid
+    # the tray lid without its own button sockets (they move to the bay, near the ball)
+    tray_lid = place_tray_part(A.lid(dict(p, ext_buttons=False), A.derived(p)), d)
+    lid = plate + lip + tray_lid
+    # let the button wires pass the tray lid's lip behind the partition notch
+    lid -= A.box(d["part_x"], d["yC"] - 14, H - p["lid_lip_h"] - 1, d["part_x"] + 4, d["yC"] + 14, H)
+
+    s = p["tact_body"]
+    for _pin, _what, dx, dy in p["base_buttons"]:
+        x, y = d["bay_x0"] + dx, d["yC"] + dy
+        sock_o = A.box(x - s / 2 - 1, y - s / 2 - 1, H - p["tact_socket_depth"], x + s / 2 + 1, y + s / 2 + 1, H + 0.01)
+        sock_i = A.box(x - s / 2, y - s / 2, H - p["tact_socket_depth"] - 1, x + s / 2, y + s / 2, H + 0.02)
+        lid = lid + (sock_o - sock_i)
+        lid -= A.cyl_z(x, y, H - 1, p["lid_t"] + 2, p["tact_stem_d"])
+    return lid
 
 
 # ---------------------------------------------------------------- main

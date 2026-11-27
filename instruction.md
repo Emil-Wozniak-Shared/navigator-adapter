@@ -89,7 +89,8 @@ Follow [docs/wiring.svg](docs/wiring.svg). **USB unplugged while soldering and w
 | other I2C pad | → 150 Ω → | **B7** (SDA) |
 
 - Don't solder pin headers. Solder wires straight into the holes and keep the tails under the board ≤ 2 mm (for the case).
-- Optional buttons: switch between **B12 / B13 / B14** and **G**.
+- Optional buttons: switch between **B15 / B12 / B13 / B14** and **G** (left / right / middle / drag-scroll).
+  On the standalone base they sit in the lid right behind the ball; route the wires through the notch in the partition.
 - Don't fit pull-ups yet; step 5 tells you whether you need them.
 
 ✅ Check, before connecting the Navigator: USB on, measure the breakout pads. VCC ≈ 3.3 V, GND 0 V.
@@ -120,7 +121,7 @@ make build flash        # or: qmk flash -kb handwired/navigator_adapter -km defa
 make monitor
 ```
 
-✅ Check: rolling the ball moves the cursor; KEY = left click, B12 = right, B13 = middle, hold B14 + roll = scroll.
+✅ Check: rolling the ball moves the cursor; KEY or B15 = left click, B12 = right, B13 = middle, hold B14 + roll = scroll.
 
 Tuning, in `firmware/navigator_adapter/config.h`, then rebuild and flash:
 - Wrong direction: `#define NAVIGATOR_TRACKBALL_ROTATION 90` (or 180 / 270)
