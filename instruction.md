@@ -143,7 +143,7 @@ Details are in [case/README.md](case/README.md).
 2. `make case` regenerates `case/stl/*.stl`.
 3. Print the **lid first** as a test fit, then the bottom and `key_plunger.stl`
    (PLA/PETG, 0.2 mm, no supports).
-4. Assemble as described in `case/README.md`.
+4. Assemble: follow [assemble.md](assemble.md).
 
 ---
 
