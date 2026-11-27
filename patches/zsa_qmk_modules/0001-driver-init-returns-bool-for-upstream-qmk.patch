@@ -1,0 +1,23 @@
+diff --git a/navigator_trackball/navigator_trackball.c b/navigator_trackball/navigator_trackball.c
+index 553c0bd..67c5e83 100644
+--- a/navigator_trackball/navigator_trackball.c
++++ b/navigator_trackball/navigator_trackball.c
+@@ -487,7 +487,8 @@ void zsa_nav_transport_changed(void) {
+ }
+ 
+ // Override the weak custom driver functions
+-void pointing_device_driver_init(void) {
++// Upstream QMK (since 2025-06) declares this as returning bool; ZSA's fork uses void.
++bool pointing_device_driver_init(void) {
+     i2c_init();
+ 
+     if (nav_dev == BUSDEV_NONE) {
+@@ -497,6 +498,8 @@ void pointing_device_driver_init(void) {
+     if (!callback_token) {
+         callback_token = defer_exec(NAVIGATOR_TRACKBALL_READ, sci18is606_read_callback, NULL);
+     }
++    // busdev probes and (re)initialises the device later, so report success here.
++    return true;
+ }
+ 
+ report_mouse_t pointing_device_driver_get_report(report_mouse_t mouse_report) {

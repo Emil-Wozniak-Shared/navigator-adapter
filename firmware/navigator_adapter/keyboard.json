@@ -1,0 +1,39 @@
+{
+    "keyboard_name": "Navigator Adapter",
+    "manufacturer": "navigator-adapter",
+    "maintainer": "navigator-adapter",
+    "development_board": "blackpill_f411",
+    "usb": {
+        "vid": "0xFEED",
+        "pid": "0x4E41",
+        "device_version": "0.0.1"
+    },
+    "features": {
+        "bootmagic": true,
+        "deferred_exec": true,
+        "extrakey": false,
+        "mousekey": true,
+        "pointing_device": true,
+        "console": false,
+        "command": false,
+        "nkro": false
+    },
+    "bootmagic": {
+        "matrix": [0, 0]
+    },
+    "matrix_pins": {
+        "direct": [
+            ["A0", "B12", "B13", "B14"]
+        ]
+    },
+    "layouts": {
+        "LAYOUT": {
+            "layout": [
+                {"label": "KEY (onboard)", "matrix": [0, 0], "x": 0, "y": 0},
+                {"label": "BTN B12",       "matrix": [0, 1], "x": 1, "y": 0},
+                {"label": "BTN B13",       "matrix": [0, 2], "x": 2, "y": 0},
+                {"label": "BTN B14",       "matrix": [0, 3], "x": 3, "y": 0}
+            ]
+        }
+    }
+}
