@@ -1,5 +1,7 @@
 # Wiring
 
+![Wiring diagram](wiring.svg)
+
 > **Status:** supply voltage decided (**3.3 V**). The TRRS contact assignment is **not
 > measured yet**; see "Finding the pinout" below. Don't connect the Navigator until the
 > VCC and GND contacts are confirmed.
