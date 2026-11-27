@@ -129,10 +129,18 @@ Tuning, in `firmware/navigator_adapter/config.h`, then rebuild and flash:
 
 ## 7. Print the case
 
+Choose one:
+- **Standalone base**: the Navigator core sits in the body, so it's a complete desk trackball.
+  Files `base_bottom.stl` + `base_lid.stl`. Needs a short TRRS cable (10–15 cm, e.g. ZSA's short one).
+  Print a test strip of the core end first and check the core drops in (`core_clear`).
+- **Small case**: just the adapter box. Files `case_bottom.stl` + `case_lid.stl`.
+
+Details are in [case/README.md](case/README.md).
+
 1. With calipers, measure on your boards the values listed in [case/README.md → "MEASURE"](case/README.md):
    the button and LED positions, the USB-C height and the jack position. Edit `P` in `case/adapter_case.py`.
 2. `make case` regenerates `case/stl/*.stl`.
-3. Print **`case_lid.stl` first** as a test fit, then `case_bottom.stl` and `key_plunger.stl`
+3. Print the **lid first** as a test fit, then the bottom and `key_plunger.stl`
    (PLA/PETG, 0.2 mm, no supports).
 4. Assemble as described in `case/README.md`.
 

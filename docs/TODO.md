@@ -54,6 +54,9 @@ Legend: `[x]` done · `[ ]` open · **(blocker)** must be done before the Naviga
 - [x] Parametric case model (`case/`, `make case`): tray + press-fit lid + KEY plunger
 - [ ] Measure button/LED/USB/jack positions on the real boards; update `case/adapter_case.py` (see `case/README.md`)
 - [ ] Test-print the lid, then the tray; adjust `lid_fit`
+- [x] Standalone base with the Navigator core pocket (`case/navigator_base.py`), inline layout
+- [ ] Test-fit the core in a printed pocket (print just the core end first); adjust `core_clear`
+- [ ] Find the jack positions on the core's flat face; check the cable fits in the bay (`bay_l`)
 - [ ] Persist CPI in EEPROM (wear-leveling on F411 flash), if wanted
 - [ ] Upstream-friendly: report the `bool` init mismatch and the `keyboards/zsa/common` path to ZSA
 - [ ] Revisit the ErgoDox EZ build once the cause is confirmed (see TROUBLESHOOTING.md)

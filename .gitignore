@@ -3,3 +3,4 @@
 *.hex
 *.elf
 __pycache__/
+case/vendor/

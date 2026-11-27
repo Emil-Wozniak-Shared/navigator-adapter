@@ -1,5 +1,11 @@
 # Adapter case
 
+There are two variants:
+
+* **Standalone base** (`navigator_base.py`): one body that holds the **Navigator core**,
+  a cable bay and the electronics. This makes a complete desk trackball. See below.
+* **Small case** (`adapter_case.py`): just the adapter box. The Navigator plugs in by cable.
+
 Parametric, 3D-printable case for the BlackPill + TRRS breakout. The source is
 `adapter_case.py` (Python + [manifold3d](https://github.com/elalish/manifold)); `uv`
 fetches the dependencies, so nothing needs installing.
@@ -57,3 +63,55 @@ Set `ext_buttons=False` if you don't want the three external buttons.
 Flash first (BOOT0 + NRST, see [docs/BUILD.md](../docs/BUILD.md)). Afterwards a
 paper clip through the BOOT0/NRST holes works, or hold KEY while plugging in
 (bootmagic).
+
+---
+
+# Standalone base (Navigator core + adapter)
+
+![Base sections](../docs/base_preview.png)
+
+```sh
+uv run case/navigator_base.py           # -> stl/base_bottom.stl, stl/base_lid.stl
+uv run case/render_base_preview.py      # -> docs/base_preview.png
+```
+
+The first run downloads ZSA's Navigator design bundle (STL/Parasolid, from
+<https://www.zsa.io/navigator>) to `case/vendor/` (git-ignored). The core pocket is
+cut from the core's **real outline** with 0.3 mm clearance (`core_clear`). The script
+checks that the core doesn't collide with the body.
+
+Size: **171 × 49.5 mm**. The body is 12 mm tall; the core stands 28.5 mm above the desk.
+
+| File | Print | Notes |
+| --- | --- | --- |
+| `base_bottom.stl` | open side up | core pocket, cable bay, electronics tray, 4 recesses for Ø8 rubber feet |
+| `base_lid.stl` | flat top on the bed | covers bay + electronics; same holes and button sockets as the small lid |
+| `key_plunger.stl` | flange down | same part as for the small case |
+| `base_assembly_preview.stl` | **don't print** | for viewing |
+
+### How the core sits
+
+* It drops into the pocket from above, the same way it sits in ZSA's shells. Friction
+  and the pocket walls (8.8 mm deep) hold it. A 1.5 mm bar on the floor in front of
+  the flat face stops it sliding toward the bay.
+* The core's **flat face** (where its TRRS jacks are) opens straight into the cable bay.
+  The simplified ZSA model has no jack holes, so the bay is left fully open on that side.
+
+### Cable
+
+You need a **short TRRS cable**, 10–15 cm. The best is ZSA's short Navigator cable:
+plug its **straight end into the core** and its **angled end into the adapter's
+jack**, then coil the slack in the bay (40 × ~45 mm, 8.8 mm tall). If the plugs
+don't fit, raise `bay_l`.
+
+### Parameters (in addition to the small case's)
+
+| Parameter | What | Default |
+| --- | --- | --- |
+| `core_clear` | gap around the core (raise if it's too tight) | 0.3 |
+| `core_wall` | wall around the core pocket | 2.0 |
+| `bay_l` | cable bay length | 40 |
+| `stop_h` | height of the bar in front of the core face | 1.5 |
+| `feet` | recesses for rubber feet | True |
+
+The MEASURE values from the small case (button/LED/USB/jack positions) apply here too.
