@@ -22,6 +22,7 @@ make monitor   # see it on the host
 * [Build & flash](docs/BUILD.md): commands, what setup touches, updating the modules
 * [TODO](docs/TODO.md): roadmap and open items
 * [Troubleshooting](docs/TROUBLESHOOTING.md): build errors, bring-up, the ErgoDox failure
+* [Case](case/README.md): 3D-printable enclosure (`make case`)
 
 ## Layout
 
@@ -29,6 +30,7 @@ make monitor   # see it on the host
 firmware/navigator_adapter/   QMK keyboard (→ handwired/navigator_adapter)
 patches/zsa_qmk_modules/      fixes so ZSA's modules build on upstream QMK
 scripts/                      setup.sh build.sh flash.sh monitor.sh clean.sh
+case/                         parametric 3D-printable case (Python + manifold3d) and STLs
 docs/
 ```
 
