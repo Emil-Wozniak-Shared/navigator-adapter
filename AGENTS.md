@@ -6,17 +6,17 @@ Navigator pointing driver (navigator_trackball module), presenting as a USB mous
 Flash via STM32 DFU (BOOT0 + reset, dfu-util).
 
 Open items (not yet verified):
-- TRRS pinout (which of tip/ring1/ring2/sleeve = SCL/SDA/power/GND) - get it from ZSA's
-  Navigator design specs bundle
-- Navigator supply voltage (3.3 V vs 5 V)
-- Whether pull-ups are needed on SDA/SCL (4.7k to 3.3 V)
+- TRRS pinout (which of tip/ring1/ring2/sleeve = SCL/SDA/power/GND). ZSA's design bundle
+  is mechanical-only, so it must be MEASURED (procedure in docs/WIRING.md)
+- ~~Navigator supply voltage~~ RESOLVED: 3.3 V (SC18IS606 max 3.6 V, PAW3805EK max 3.3 V)
+- Whether pull-ups are needed on SDA/SCL (4.7k to 3.3 V); the i2c_scan keymap reports it
 - ~~Whether the driver is in upstream QMK~~ RESOLVED: only in github.com/zsa/qmk_modules
   (navigator_trackball + busdev + defaults); built on upstream QMK via a pinned clone in
   $QMK_HOME/modules/zsa plus patches/zsa_qmk_modules/ (see docs/ARCHITECTURE.md).
 
 Arch setup: qmk, arm-none-eabi-gcc, arm-none-eabi-newlib, dfu-util; run `qmk setup`.
 Status: scaffold done and `make setup build` compiles (firmware/navigator_adapter, scripts/,
-docs/). Next: resolve the electrical blockers in docs/TODO.md section 1, then fill in docs/WIRING.md.
+docs/). Next: user measures the TRRS pinout (hardware step), then bring-up with the i2c_scan keymap.
 Keep docs/TODO.md current when finishing items.
 
 Background: my ErgoDox EZ ST build failed earlier in navigator_trackball.c with

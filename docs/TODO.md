@@ -15,15 +15,16 @@ Legend: `[x]` done · `[ ]` open · **(blocker)** must be done before the Naviga
 
 ## 1. Electrical interface (research)
 
-- [ ] **(blocker)** Get ZSA's Navigator design specs bundle. Record the TRRS pinout
-      (T/R1/R2/S → SCL/SDA/VCC/GND) in `docs/WIRING.md`.
-- [ ] **(blocker)** Navigator supply voltage: 3.3 V or 5 V. Cross-check with SC18IS606 and
-      PAW3805EK datasheet limits.
-- [ ] **(blocker)** Logic levels: if VCC is 5 V, check that the bridge's I2C thresholds accept
-      3.3 V highs. Otherwise add a level shifter (e.g. BSS138).
-- [ ] Pull-ups: measure SDA/SCL→VCC on the Navigator (unpowered). Decide whether to fit
-      4.7 kΩ to 3V3.
-- [ ] Optional cross-check: measure a Voyager/Moonlander TRRS jack with a multimeter.
+- [x] ZSA's Navigator design specs bundle: it is **mechanical only** (STL/Parasolid). There is no pinout,
+      so the pinout has to be measured.
+- [x] Topology: the Navigator sits on the keyboard's half-to-half TRRS I2C link (VCC/GND/SDA/SCL).
+- [x] Supply voltage: **3.3 V**. SC18IS606 max is 3.6 V, PAW3805EK max is 3.3 V, and ZSA supports only STM32 hosts.
+- [x] Logic levels: 3.3 V bus, driven directly by the STM32. No level shifter.
+- [ ] **(blocker)** Measure the TRRS pinout on the ErgoDox EZ ST using the procedure in `docs/WIRING.md`
+      ("Finding the pinout"). Only VCC/GND must be right; an SDA/SCL swap is harmless.
+- [ ] Pull-ups: measure VCC→SDA on the unpowered Navigator, or read the `i2c_scan` boot report.
+      Fit 4.7 kΩ to 3V3 if missing.
+- [x] Bring-up firmware: `i2c_scan` keymap (pull-up check, bus scan, LED at 0x28) builds.
 
 ## 2. Hardware build
 
@@ -34,7 +35,9 @@ Legend: `[x]` done · `[ ]` open · **(blocker)** must be done before the Naviga
 
 ## 3. Bring-up
 
-- [ ] Flash the firmware (`make flash`). Check `lsusb` shows `feed:4e41` and the KEY button clicks.
+- [ ] Flash `i2c_scan` (`KEYMAP=i2c_scan make build flash`), run `qmk console`, and check for `0x28: OK`
+      (swap SDA/SCL if not)
+- [ ] Flash the default firmware (`make build flash`). Check `lsusb` shows `feed:4e41` and the KEY button clicks.
 - [ ] Connect the Navigator (unpowered), power on, check the cursor moves (`make monitor`)
 - [ ] If it doesn't: enable the console and use a logic analyser. Check the ACK at 0x28 and sensor ID 0x31.
 - [ ] Hot-plug test: unplug and replug the TRRS while running. Do this only if the pinout makes it safe; see WIRING.md.
