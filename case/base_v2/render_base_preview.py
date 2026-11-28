@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["manifold3d>=3.0", "numpy", "matplotlib"]
 # ///
-"""Exact 2D sections of the integrated base, with the Navigator core overlaid -> docs/base_preview.png."""
+"""Exact 2D sections of the integrated base, with the Navigator core overlaid -> base_preview.png (next to this script)."""
 import sys
 from pathlib import Path
 
@@ -14,6 +14,7 @@ import matplotlib.pyplot as plt
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(1, str(HERE.parent))     # shared helpers in case/
 import adapter_case as A  # noqa: E402
 import navigator_base as B  # noqa: E402
 from render_preview import fill, board, finish  # noqa: E402
@@ -73,7 +74,7 @@ def main():
     fig.suptitle(f"Navigator standalone base: {d['total_l']:.0f} mm long; ball {d['Wc']:.1f}, bay {p['bay_w']:.0f}, box {d['Ws']:.1f} mm wide; "
                  f"{Hr + p['lid_t']:.1f} mm tall behind the core, core top {d['core_top']:.1f} mm", fontsize=12)
     fig.tight_layout()
-    out = HERE.parent / "docs" / "base_preview.png"
+    out = HERE / "base_preview.png"
     fig.savefig(out)
     print(f"wrote {out}")
 

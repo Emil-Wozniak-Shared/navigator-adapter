@@ -6,8 +6,8 @@
 """
 Standalone trackball body: Navigator core pocket, cable bay and a slim electronics box.
 
-    uv run case/navigator_base.py           # -> case/stl/base_*.stl
-    uv run case/navigator_base.py --list    # parameters + derived sizes
+    uv run case/base_v2/navigator_base.py   # -> case/base_v2/stl/base_*.stl
+    uv run case/base_v2/navigator_base.py --list    # parameters + derived sizes
 
 Top view (x →; the ball is nearest to you, +y is your left):
 
@@ -51,12 +51,12 @@ import numpy as np
 from manifold3d import CrossSection, JoinType, Manifold, Mesh
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))     # shared helpers in case/
 import adapter_case as A  # noqa: E402
 
 BUNDLE_URL = ("https://cdn.shopify.com/s/files/1/0311/0849/7545/files/"
               "navigator_printable_design_bundle.zip?v=1758044614")
-VENDOR = HERE / "vendor"
+VENDOR = HERE.parent / "vendor"           # shared by base_v1 and base_v2
 
 P = dict(A.P)
 P.update(
@@ -114,7 +114,7 @@ def load_core():
     zpath = VENDOR / "navigator_printable_design_bundle.zip"
     if not zpath.exists():
         VENDOR.mkdir(exist_ok=True)
-        print(f"downloading Navigator design bundle -> {zpath.relative_to(HERE.parent)}")
+        print(f"downloading Navigator design bundle -> {zpath.relative_to(HERE.parent.parent)}")
         req = urllib.request.Request(BUNDLE_URL, headers={"User-Agent": "navigator-adapter-case"})
         with urllib.request.urlopen(req, timeout=60) as r:
             zpath.write_bytes(r.read())

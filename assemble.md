@@ -1,6 +1,7 @@
 # Assembly guide
 
-This guide builds the **standalone base**: Navigator core + adapter in one printed body.
+This guide builds the **standalone base v2** ([`case/base_v2/`](case/base_v2/README.md)): Navigator core +
+adapter in one printed body. (The older v1 in `case/base_v1/` is kept for reference only.)
 For the small adapter-only case, follow the same steps but skip the core and bay
 parts (sections 5 and 7).
 
@@ -31,9 +32,9 @@ parts (sections 5 and 7).
 
 | Qty | Part | Notes |
 |---|---|---|
-| 1 | Printed `base_bottom.stl` | open side up, no supports; PETG preferred (thin snap tabs) |
-| 1 | Printed `base_lid.stl` | flat top on the bed |
-| 1 | Printed `base_key_plunger.stl` | flange down (the long one; `key_plunger.stl` is for the small case) |
+| 1 | Printed `case/base_v2/stl/base_bottom.stl` | open side up, no supports; PETG preferred (thin snap tabs) |
+| 1 | Printed `case/base_v2/stl/base_lid.stl` | flat top on the bed |
+| 1 | Printed `case/base_v2/stl/base_key_plunger.stl` | flange down (the long one; `key_plunger.stl` is for the small case) |
 | 1 | ZSA Navigator core (trackball) | |
 | 1 | WeAct BlackPill v3.1, **no pin headers** | flashed and tested |
 | 1 | Adafruit 5764 TRRS breakout | |
@@ -52,7 +53,7 @@ Tools: soldering iron, flush cutters, wire stripper, multimeter, tweezers, calip
 1. Remove any stringing from the holes. A 3.5 mm drill bit turned by hand cleans the button holes.
 2. **Core test fit:** drop the core into its pocket. It should go in with light
    pressure and not rattle.
-   - Too tight → raise `core_clear` (e.g. 0.4) in `case/navigator_base.py`, `make case`, reprint.
+   - Too tight → raise `core_clear` (e.g. 0.4) in `case/base_v2/navigator_base.py`, `make case`, reprint.
    - Too loose → lower it to 0.2, or add a strip of tape inside the pocket wall.
 3. **Lid test fit:** press the lid on. It should snap in by friction.
    - Too tight → raise `lid_fit`; too loose → lower it.
@@ -122,7 +123,7 @@ Both boards clip in; no glue or tape needed.
    the PCB edges. The jack is now clamped between the hooks and the pads under the lid.
    - To remove it, push both hook tabs outward with a fingernail and lift.
    - If it won't click in, check `trrs_jack_h` (jack height above the PCB) with
-     calipers and fix it in `case/navigator_base.py`. If it rattles, raise `trrs_jack_h` by 0.2.
+     calipers and fix it in `case/base_v2/navigator_base.py`. If it rattles, raise `trrs_jack_h` by 0.2.
 2. **BlackPill (in the body):** it lies on the floor of the slim box, components up,
    USB-C toward the back wall.
    1. Tilt it front-end up and push the USB-C end into the back wall, so the USB-C

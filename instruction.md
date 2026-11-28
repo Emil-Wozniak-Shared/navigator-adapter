@@ -132,7 +132,7 @@ Tuning, in `firmware/navigator_adapter/config.h`, then rebuild and flash:
 
 Choose one:
 - **Standalone base**: the Navigator core sits in the body, so it's a complete desk trackball.
-  Files `base_bottom.stl` + `base_lid.stl` + `base_key_plunger.stl` (118 mm long; 49.5 mm wide at the ball, 36 mm at the bay, 25.6 mm at the back). Needs a short TRRS cable (10–15 cm) with angled plugs: the cable bay is only 24 mm long.
+  Folder [`case/base_v2/`](case/base_v2/README.md): `base_bottom.stl` + `base_lid.stl` + `base_key_plunger.stl` (118 mm long; 49.5 mm wide at the ball, 36 mm at the bay, 25.6 mm at the back). Needs a short TRRS cable (10–15 cm) with angled plugs: the cable bay is only 24 mm long.
   Print a test strip of the core end first and check the core drops in (`core_clear`).
 - **Small case**: just the adapter box. Files `case_bottom.stl` + `case_lid.stl`.
 
@@ -140,8 +140,9 @@ Details are in [case/README.md](case/README.md).
 
 1. With calipers, measure on your boards the values listed in [case/README.md → "MEASURE"](case/README.md):
    the button and LED positions, the USB-C height and the jack position. Edit `P` in `case/adapter_case.py`.
-2. `make case` regenerates `case/stl/*.stl`.
-3. Print the **lid first** as a test fit, then the bottom and `key_plunger.stl`
+2. `make case` regenerates the STLs (`case/stl/` for the small case, `case/base_v2/stl/` for the base).
+3. Print the **lid first** as a test fit, then the bottom and the KEY plunger
+   (`base_key_plunger.stl` for the base, `key_plunger.stl` for the small case)
    (PLA/PETG, 0.2 mm, no supports).
 4. Assemble: follow [assemble.md](assemble.md).
 

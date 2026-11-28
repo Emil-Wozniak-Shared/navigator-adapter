@@ -54,8 +54,8 @@ Legend: `[x]` done · `[ ]` open · **(blocker)** must be done before the Naviga
 - [x] Parametric case model (`case/`, `make case`): tray + press-fit lid + KEY plunger
 - [ ] Measure button/LED/USB/jack positions on the real boards; update `case/adapter_case.py` (see `case/README.md`)
 - [ ] Test-print the lid, then the tray; adjust `lid_fit`
-- [x] Standalone base with the Navigator core pocket (`case/navigator_base.py`)
-- [x] Rework the base: BlackPill lengthwise on the floor (USB-C at the back), TRRS breakout
+- [x] Standalone base with the Navigator core pocket (v1, inline: `case/base_v1/`)
+- [x] Base v2 (`case/base_v2/`; v1 kept alongside): BlackPill lengthwise on the floor (USB-C at the back), TRRS breakout
       clipped under the lid above it, 24 × 36 mm cable bay with the buttons in a 2 × 2 grid, slim 25.6 mm box at
       the back, buttons at 23.6 mm
       (171 → 118 mm long); every board is held by clips/ledges, nothing loose
