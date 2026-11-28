@@ -48,7 +48,16 @@ KEYMAP=debug make build flash
 qmk console
 ```
 
-## SCL stuck low: `pins SCL=0 SDA=1`, every transfer times out
+## All transfers time out (`ERR(-2)`, `timeouts` keeps growing)
+
+**If it happens: unplug USB-C, wait a few seconds, plug it back in.** That power-cycles
+the BlackPill and the Navigator together (the Navigator runs off the BlackPill's 3V3).
+Confirmed fix on 2026-11-28: after the power cycle busdev reached `state=4`,
+`id=0x31 orient=0x30`, `timeouts=0`, and the cursor moved. A reset button or reflash
+alone doesn't power the Navigator off, so it may not help. Plug and unplug the TRRS
+only with USB unplugged.
+
+If it comes back often or survives a power cycle, work through the checks below.
 
 Seen 2026-11-28 with the `debug` keymap:
 
@@ -57,20 +66,20 @@ nav: state=0 addr=0x50 timeouts=19 reports=0 id=ERR(-2) orient=ERR(-2)
      pins SCL=0 SDA=1 ping0x28=-2 | transitions=0 first 0->0 r0x00 last 0->0 r0x00
 ```
 
-How to read it:
+How to read it (the `pins` readout is **not** reliable: the working adapter shows
+`SCL=0 SDA=0` while transfers succeed, so judge the bus by `ping0x28` and `timeouts`,
+and measure line levels with a meter):
 
 | Field | Meaning |
 | --- | --- |
-| `SCL=0 SDA=1` | An idle bus reads `1` on both lines. SDA is fine, **SCL is low**. |
+| `SCL=0 SDA=1` | Taken at face value: SCL low on an idle bus. See the note above; check with a meter. |
 | `ping0x28=-2`, `ERR(-2)` | `-2` = `I2C_STATUS_TIMEOUT`: the STM32 waits for SCL to go high and gives up. 3 timeouts per status line, so `timeouts` grows by 3 each second. |
 | `state=0 transitions=0` | busdev never got an ACK and stays ABSENT. Its bus clear only runs when **SDA** is stuck low (`busdev.c`, `bus_clear_if_stuck`), so it does nothing here. |
 | `addr=0x50` | Correct: 0x28 in QMK's 8-bit form. |
 
-The pins are read right after the timed-out ping. On a timeout, QMK calls `i2cStop()`
-(`i2c_epilogue`), which resets the peripheral and releases the pins. So at that moment
-the STM32 is **not** driving SCL: the line is held low from outside, or B6 is no longer
-connected (an open AF pin has no pull and can read 0). Main suspect: the B6 breadboard
-contact again (see [findings.md](findings.md), the earlier `pull-ups at boot: SCL NO`).
+Likely cause (2026-11-28): the bridge or sensor got wedged and only a power cycle cleared
+it. It may also be an intermittent contact on the breadboard (B6/B7, see
+[findings.md](findings.md)), so if a power cycle doesn't fix it, check the wiring:
 
 Checks, with the firmware running and `qmk console` open:
 

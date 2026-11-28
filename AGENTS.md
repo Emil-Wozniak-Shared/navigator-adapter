@@ -16,7 +16,9 @@ Open items (not yet verified):
 
 Arch setup: qmk, arm-none-eabi-gcc, arm-none-eabi-newlib, dfu-util; run `qmk setup`.
 Status: scaffold done and `make setup build` compiles (firmware/navigator_adapter, scripts/,
-docs/). i2c_scan bring-up passed (0x28 OK). Next: flash the default keymap and check the cursor moves.
+docs/). i2c_scan bring-up passed (0x28 OK). Navigator WORKS (2026-11-28): debug and default keymaps,
+busdev state=4, sensor id 0x31, cursor moves. If transfers time out: power-cycle USB-C
+(docs/TROUBLESHOOTING.md). Next: tuning (docs/TODO.md §4).
 Keep docs/TODO.md current when finishing items.
 
 Background: my ErgoDox EZ ST build failed earlier in navigator_trackball.c with
