@@ -1,5 +1,6 @@
 # Standalone base — v1 (superseded)
 
+> [!NOTE]
 > Kept for reference. **Print [v2](../base_v2/README.md) instead**: v1 is 171 mm long, its
 > boards are held only by tape, and its buttons sit low (12 mm). The STLs and preview here
 > are exactly the ones from commit 2914365 (the scripts only got path fixes).

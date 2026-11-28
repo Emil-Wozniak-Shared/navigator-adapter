@@ -12,8 +12,12 @@ make flash     # BlackPill in DFU: hold BOOT0, tap NRST, release BOOT0
 make monitor   # see it on the host
 ```
 
+> [!IMPORTANT]
 > The TRRS pinout (tip = 3.3 V, ring 1 = SCL, ring 2 = SDA, sleeve = GND) is confirmed on
-> hardware; see [docs/WIRING.md](docs/WIRING.md). Never put 5 V on the Navigator.
+> hardware; see [docs/WIRING.md](docs/WIRING.md).
+
+> [!CAUTION]
+> Never put 5 V on the Navigator. It is a 3.3 V device; 5 V can destroy it.
 
 ## Status: working (confirmed 2026-11-28)
 
@@ -48,7 +52,7 @@ nav: state=0 addr=0x50 timeouts=19 reports=0 id=ERR(-2) orient=ERR(-2)
 See [Troubleshooting](docs/TROUBLESHOOTING.md) ("All transfers time out").
 
 
-> [!WARNING]
+> [!CAUTION]
 > ## Risks: check on your own hardware first
 >
 > This is a hobby project, confirmed on **one** set of hardware. It isn't supported or endorsed

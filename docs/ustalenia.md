@@ -2,6 +2,7 @@
 
 Wersja angielska: [findings.md](findings.md).
 
+> [!NOTE]
 > **Aktualizacja (później 2026-11-28): rozwiązane.** Adapter przelutowany (A → 3V3, D → G,
 > B → 220 Ω → B6, C → 220 Ω → B7, 4,7 kΩ do 3V3). Bez Navigatora: A = 3,3 V, B/C = 3,3 V,
 > D = 0 V, `pull-ups at boot: SCL yes, SDA yes`. Z Navigatorem: `scan: 0x28`,
@@ -61,7 +62,8 @@ po prostu je zamień.
 | Left | 220 Ω → B7 | Left to najpewniej **A, czyli VCC** |
 | Right | 220 Ω → B6 | OK (I2C) |
 
-**Nie podłączaj Navigatora w tym stanie.**
+> [!CAUTION]
+> **Nie podłączaj Navigatora w tym stanie.**
 
 ### Pozostałe obserwacje
 

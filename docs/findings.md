@@ -3,10 +3,12 @@
 Measurements and conclusions from the first hardware bring-up session.
 Polish version: [ustalenia.md](ustalenia.md).
 
+> [!NOTE]
 > **Update (later 2026-11-28): resolved.** Adapter rewired (A → 3V3, D → G, B → 220 Ω → B6,
 > C → 220 Ω → B7, 4.7 kΩ pull-ups to 3V3). Without the Navigator: A = 3.3 V, B/C = 3.3 V,
 > D = 0 V, `pull-ups at boot: SCL yes, SDA yes`. With it: `scan: 0x28`,
 > `Navigator bridge at 0x28: OK`. So B = SCL, C = SDA. The sections below are historical.
+
 **Status: Navigator pinout determined by diode test. Adapter is currently wired WRONG and
 must be rewired before the Navigator is connected.**
 
@@ -53,7 +55,8 @@ if the scan finds nothing, swap them.
 | Left | 220 Ω → B7 | Left is probably **A = VCC** |
 | Right | 220 Ω → B6 | OK (I2C) |
 
-**Do not connect the Navigator in this state.**
+> [!CAUTION]
+> **Do not connect the Navigator in this state.**
 
 Other observations:
 

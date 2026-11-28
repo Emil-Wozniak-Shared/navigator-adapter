@@ -5,6 +5,7 @@ adapter in one printed body. (The older v1 in `case/base_v1/` is kept for refere
 For the small adapter-only case, follow the same steps but skip the core and bay
 parts (sections 5 and 7).
 
+> [!IMPORTANT]
 > Before you start, the firmware must be flashed and tested on the bare BlackPill
 > ([instruction.md](instruction.md) steps 1–2). The TRRS pinout is confirmed: tip = VCC,
 > ring 1 = SCL, ring 2 = SDA, sleeve = GND ([docs/WIRING.md](docs/WIRING.md)). Check with

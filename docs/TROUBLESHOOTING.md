@@ -50,12 +50,15 @@ qmk console
 
 ## All transfers time out (`ERR(-2)`, `timeouts` keeps growing)
 
-**If it happens: unplug USB-C, wait a few seconds, plug it back in.** That power-cycles
-the BlackPill and the Navigator together (the Navigator runs off the BlackPill's 3V3).
-Confirmed fix on 2026-11-28: after the power cycle busdev reached `state=4`,
-`id=0x31 orient=0x30`, `timeouts=0`, and the cursor moved. A reset button or reflash
-alone doesn't power the Navigator off, so it may not help. Plug and unplug the TRRS
-only with USB unplugged.
+> [!TIP]
+> **If it happens: unplug USB-C, wait a few seconds, plug it back in.** That power-cycles
+> the BlackPill and the Navigator together (the Navigator runs off the BlackPill's 3V3).
+> Confirmed fix on 2026-11-28: after the power cycle busdev reached `state=4`,
+> `id=0x31 orient=0x30`, `timeouts=0`, and the cursor moved. A reset button or reflash
+> alone doesn't power the Navigator off, so it may not help.
+
+> [!CAUTION]
+> Plug and unplug the TRRS only with USB unplugged.
 
 If it comes back often or survives a power cycle, work through the checks below.
 

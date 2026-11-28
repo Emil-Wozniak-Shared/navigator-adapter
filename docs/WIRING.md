@@ -2,6 +2,7 @@
 
 ![Wiring diagram](wiring.svg)
 
+> [!NOTE]
 > **Status (2026-11-28): confirmed on hardware.** Tip = VCC 3.3 V, ring 1 = SCL, ring 2 =
 > SDA, sleeve = GND. Found with a diode test on the unpowered Navigator, then checked with
 > `i2c_scan` (`scan: 0x28`, `Navigator bridge at 0x28: OK`). Details: [findings.md](findings.md).
