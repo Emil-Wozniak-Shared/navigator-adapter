@@ -21,6 +21,8 @@ Plug parts, counted from the tip:
  [A] tip | [B] ring 1 | [C] ring 2 | [D] sleeve (longest, next to the plastic)
 ```
 
+![TRRS plug: A tip = VCC 3.3 V, B ring 1 = SCL, C ring 2 = SDA, D sleeve = GND](trrs_plug.svg)
+
 | Red probe | Black probe | Reading |
 |---|---|---|
 | D | A | 0.47 V |

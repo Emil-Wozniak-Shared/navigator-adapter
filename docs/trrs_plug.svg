@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" font-family="DejaVu Sans, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f2f2"/>
+      <stop offset="0.45" stop-color="#c4c4c4"/>
+      <stop offset="1" stop-color="#8a8a8a"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#555"/>
+      <stop offset="1" stop-color="#222"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="430" fill="#ffffff"/>
+
+  <text x="40" y="44" font-size="24" font-weight="bold" fill="#111">Navigator TRRS plug: contacts</text>
+  <text x="40" y="68" font-size="14" fill="#555">Counted from the tip. Measured by diode test and confirmed with i2c_scan, 2026-11-28.</text>
+
+  <!-- Colour bands above the plug, one per contact -->
+  <rect x="60"  y="110" width="110" height="10" fill="#c9302c"/>
+  <rect x="190" y="110" width="110" height="10" fill="#2a7ab0"/>
+  <rect x="320" y="110" width="110" height="10" fill="#e0a21b"/>
+  <rect x="450" y="110" width="230" height="10" fill="#333"/>
+
+  <!-- Plug: tip (A) -->
+  <path d="M60,200 L95,160 L170,160 L170,240 L95,240 Z" fill="url(#metal)" stroke="#444" stroke-width="2"/>
+  <!-- insulator -->
+  <rect x="170" y="166" width="20" height="68" fill="#1b1b1b"/>
+  <!-- ring 1 (B) -->
+  <rect x="190" y="160" width="110" height="80" fill="url(#metal)" stroke="#444" stroke-width="2"/>
+  <rect x="300" y="166" width="20" height="68" fill="#1b1b1b"/>
+  <!-- ring 2 (C) -->
+  <rect x="320" y="160" width="110" height="80" fill="url(#metal)" stroke="#444" stroke-width="2"/>
+  <rect x="430" y="166" width="20" height="68" fill="#1b1b1b"/>
+  <!-- sleeve (D), the longest part -->
+  <rect x="450" y="160" width="230" height="80" fill="url(#metal)" stroke="#444" stroke-width="2"/>
+  <!-- plastic body and cable -->
+  <path d="M680,140 L860,146 L860,254 L680,260 Z" fill="url(#body)" stroke="#111" stroke-width="2"/>
+  <rect x="860" y="182" width="100" height="36" fill="#2b2b2b"/>
+  <text x="770" y="205" font-size="13" fill="#ddd" text-anchor="middle">plastic</text>
+  <text x="910" y="236" font-size="12" fill="#555" text-anchor="middle">to Navigator</text>
+
+  <!-- Letters on the contacts -->
+  <g font-size="30" font-weight="bold" text-anchor="middle" fill="#111">
+    <text x="125" y="211">A</text>
+    <text x="245" y="211">B</text>
+    <text x="375" y="211">C</text>
+    <text x="565" y="211">D</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#555">
+    <text x="245" y="152">ring 1</text>
+    <text x="375" y="152">ring 2</text>
+    <text x="115" y="152">tip</text>
+    <text x="565" y="152">sleeve (longest)</text>
+  </g>
+  <text x="185" y="98" font-size="12" fill="#888" text-anchor="middle">thin black bands = insulators</text>
+
+  <!-- Signal labels below -->
+  <g stroke="#999" stroke-width="1.5">
+    <line x1="115" y1="240" x2="115" y2="290"/>
+    <line x1="245" y1="240" x2="245" y2="290"/>
+    <line x1="375" y1="240" x2="375" y2="290"/>
+    <line x1="565" y1="240" x2="565" y2="290"/>
+  </g>
+
+  <g font-size="17" font-weight="bold" text-anchor="middle">
+    <text x="115" y="314" fill="#c9302c">VCC 3.3 V</text>
+    <text x="245" y="314" fill="#2a7ab0">SCL</text>
+    <text x="375" y="314" fill="#b07c0c">SDA</text>
+    <text x="565" y="314" fill="#111">GND</text>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#333">
+    <text x="115" y="336">→ 3V3 (direct)</text>
+    <text x="245" y="336">→ 220 Ω → PB6</text>
+    <text x="375" y="336">→ 220 Ω → PB7</text>
+    <text x="565" y="336">→ G</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#777">
+    <text x="115" y="356">diode D→A 0.47 V</text>
+    <text x="245" y="356">D→B 0.59 V</text>
+    <text x="375" y="356">D→C 0.59 V</text>
+    <text x="565" y="356">conducts to all</text>
+    <text x="245" y="374">4.7 kΩ pull-up</text>
+    <text x="375" y="374">4.7 kΩ pull-up</text>
+  </g>
+
+  <text x="40" y="410" font-size="13" fill="#c9302c">Never 5 V on the tip. Plug and unplug only with USB unplugged: the tip slides across every contact on the way in.</text>
+</svg>

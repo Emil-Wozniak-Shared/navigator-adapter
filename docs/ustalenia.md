@@ -26,6 +26,8 @@ Części metalowe wtyku, licząc od czubka:
  [A] czubek | [B] 1. pierścień | [C] 2. pierścień | [D] tuleja (najdłuższa, przy plastiku)
 ```
 
+![Wtyk TRRS: A czubek = VCC 3,3 V, B 1. pierścień = SCL, C 2. pierścień = SDA, D tuleja = GND](trrs_plug.svg)
+
 ### Wyniki
 
 | Czerwona sonda | Czarna sonda | Odczyt |
