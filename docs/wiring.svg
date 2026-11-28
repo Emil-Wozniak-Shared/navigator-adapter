@@ -50,17 +50,22 @@
   </g>
 
   <!-- ============ Mapping box ============ -->
-  <rect x="500" y="150" width="160" height="260" rx="8" fill="#fff8e1" stroke="#c99a00" stroke-width="2" stroke-dasharray="8 5"/>
-  <text x="580" y="180" font-size="15" font-weight="bold" fill="#8a6500" text-anchor="middle">MEASURE FIRST</text>
-  <text x="580" y="206" font-size="12" fill="#5b4a10" text-anchor="middle">which pad is which</text>
-  <text x="580" y="222" font-size="12" fill="#5b4a10" text-anchor="middle">is not known yet.</text>
-  <text x="580" y="250" font-size="12" fill="#5b4a10" text-anchor="middle">Wire each pad to the</text>
-  <text x="580" y="266" font-size="12" fill="#5b4a10" text-anchor="middle">signal you measured:</text>
-  <text x="580" y="284" font-size="12" fill="#5b4a10" text-anchor="middle">docs/WIRING.md</text>
-  <text x="580" y="300" font-size="12" fill="#5b4a10" text-anchor="middle">"Finding the pinout"</text>
-  <text x="580" y="330" font-size="11" fill="#5b4a10" text-anchor="middle">VCC + GND must be right.</text>
-  <text x="580" y="346" font-size="11" fill="#5b4a10" text-anchor="middle">SDA/SCL swap is harmless:</text>
-  <text x="580" y="362" font-size="11" fill="#5b4a10" text-anchor="middle">just swap and retry.</text>
+  <rect x="500" y="150" width="160" height="260" rx="8" fill="#e9f7ec" stroke="#2e8b57" stroke-width="2"/>
+  <text x="580" y="174" font-size="13" font-weight="bold" fill="#1d6b3f" text-anchor="middle">CONFIRMED</text>
+  <!-- pad -> signal routing inside the box -->
+  <g stroke-width="4" fill="none">
+    <path d="M500 230 H630 V210 H660" stroke="#d62828"/>
+    <path d="M500 275 H660" stroke="#e07b00"/>
+    <path d="M500 320 H630 V330 H660" stroke="#1f6fd1"/>
+    <path d="M500 365 H630 V390 H660" stroke="#222"/>
+  </g>
+  <g font-size="11" fill="#1d6b3f">
+    <text x="508" y="222">tip → VCC</text>
+    <text x="508" y="267">ring 1 → SCL</text>
+    <text x="508" y="312">ring 2 → SDA</text>
+    <text x="508" y="357">sleeve → GND</text>
+  </g>
+  <text x="580" y="190" font-size="10" fill="#1d6b3f" text-anchor="middle">2026-11-28, 0x28 OK</text>
 
   <!-- ============ Signal wires ============ -->
   <!-- VCC (red) -->
@@ -78,26 +83,26 @@
   <rect x="690" y="322" width="40" height="16" fill="#fff" stroke="#1f6fd1" stroke-width="2"/>
   <line x1="730" y1="330" x2="830" y2="330" stroke="#1f6fd1" stroke-width="4"/>
   <text x="668" y="354" font-size="13" font-weight="bold" fill="#1f6fd1">SDA</text>
-  <text x="710" y="318" font-size="10" fill="#555" text-anchor="middle">150 Ω</text>
-  <text x="710" y="258" font-size="10" fill="#555" text-anchor="middle">150 Ω</text>
+  <text x="710" y="318" font-size="10" fill="#555" text-anchor="middle">220 Ω</text>
+  <text x="710" y="258" font-size="10" fill="#555" text-anchor="middle">220 Ω</text>
 
   <!-- GND (black) -->
   <line x1="660" y1="390" x2="830" y2="390" stroke="#222" stroke-width="4"/>
   <text x="668" y="382" font-size="13" font-weight="bold" fill="#222">GND</text>
 
-  <!-- Pull-ups (optional, dashed) -->
-  <g stroke-dasharray="5 4">
+  <!-- Pull-ups (required) -->
+  <g>
     <line x1="780" y1="210" x2="780" y2="226" stroke="#e07b00" stroke-width="2"/>
     <line x1="780" y1="254" x2="780" y2="270" stroke="#e07b00" stroke-width="2"/>
     <line x1="808" y1="210" x2="808" y2="226" stroke="#1f6fd1" stroke-width="2"/>
     <line x1="808" y1="254" x2="808" y2="330" stroke="#1f6fd1" stroke-width="2"/>
   </g>
-  <rect x="773" y="226" width="14" height="28" fill="#fff" stroke="#e07b00" stroke-width="2" stroke-dasharray="4 3"/>
-  <rect x="801" y="226" width="14" height="28" fill="#fff" stroke="#1f6fd1" stroke-width="2" stroke-dasharray="4 3"/>
+  <rect x="773" y="226" width="14" height="28" fill="#fff" stroke="#e07b00" stroke-width="2"/>
+  <rect x="801" y="226" width="14" height="28" fill="#fff" stroke="#1f6fd1" stroke-width="2"/>
   <circle cx="780" cy="210" r="4" fill="#d62828"/><circle cx="808" cy="210" r="4" fill="#d62828"/>
   <circle cx="780" cy="270" r="4" fill="#e07b00"/><circle cx="808" cy="330" r="4" fill="#1f6fd1"/>
-  <text x="745" y="112" font-size="11" fill="#555" text-anchor="middle">4.7 kΩ pull-ups to 3V3,</text>
-  <text x="745" y="126" font-size="11" fill="#555" text-anchor="middle">only if i2c_scan says "NO"</text>
+  <text x="745" y="112" font-size="11" fill="#555" text-anchor="middle">4.7 kΩ pull-ups to 3V3</text>
+  <text x="745" y="126" font-size="11" fill="#555" text-anchor="middle">(required)</text>
   <line x1="760" y1="132" x2="790" y2="222" stroke="#999" stroke-width="1" marker-end="url(#arrow)"/>
 
   <!-- ============ BlackPill ============ -->
@@ -175,7 +180,7 @@
   <g font-size="13" fill="#222">
     <text x="60" y="682">• Supply is <tspan font-weight="bold">3.3 V from the 3V3 pin, never 5 V</tspan> (SC18IS606 max 3.6 V, PAW3805EK max 3.3 V).</text>
     <text x="60" y="702">• Only plug/unplug the TRRS cable with USB disconnected: TRRS plugs short neighbouring contacts while sliding in.</text>
-    <text x="60" y="722">• 150 Ω series resistors are a prototyping safety net and can stay. Check the bus first with: KEYMAP=i2c_scan make build flash ; qmk console</text>
+    <text x="60" y="722">• 220 Ω series resistors are a prototyping safety net and can stay. Check the bus first with: KEYMAP=i2c_scan make build flash ; qmk console</text>
   </g>
 
   <!-- dashed vs solid legend -->

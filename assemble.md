@@ -5,9 +5,10 @@ adapter in one printed body. (The older v1 in `case/base_v1/` is kept for refere
 For the small adapter-only case, follow the same steps but skip the core and bay
 parts (sections 5 and 7).
 
-> Before you start, the firmware must be flashed and tested on the bare BlackPill, and
-> the **TRRS pinout must be measured**: [instruction.md](instruction.md) steps 1–3.
-> Don't solder the TRRS wires before you know which pad is VCC and which is GND.
+> Before you start, the firmware must be flashed and tested on the bare BlackPill
+> ([instruction.md](instruction.md) steps 1–2). The TRRS pinout is confirmed: tip = VCC,
+> ring 1 = SCL, ring 2 = SDA, sleeve = GND ([docs/WIRING.md](docs/WIRING.md)). Check with
+> continuity which breakout pad goes to which plug contact before soldering.
 
 ```
  assembled, top view (ball nearest to you)
@@ -40,8 +41,8 @@ parts (sections 5 and 7).
 | 1 | Adafruit 5764 TRRS breakout | |
 | 1 | Short TRRS cable, 10–15 cm | **angled (90°) plugs at both ends**, or a core-side plug sticking out ≤ 13 mm (the bay is only 24 mm long) |
 | 4 | 6×6 mm tact switches | stem Ø ≤ 3.5 mm, body ≤ 3.5 mm tall |
-| 2 | 150 Ω resistor | in series with SDA/SCL |
-| 0–2 | 4.7 kΩ resistor | pull-ups, **only if** `i2c_scan` says `NO` |
+| 2 | 150–220 Ω resistor | in series with SDA/SCL |
+| 2 | 4.7 kΩ resistor | pull-ups to 3V3 (confirmed working) |
 | 4 | Ø8 mm stick-on rubber feet | optional |
 | — | Thin silicone wire (28–30 AWG), 5 colours if possible | red VCC, black GND, orange SCL, blue SDA, others for buttons |
 | — | Heat-shrink tubing, kapton tape | |
@@ -70,10 +71,10 @@ the body while it's open:
 
 | Wire | From → to | Length |
 |---|---|---|
-| VCC (red) | breakout VCC pad → BlackPill **3V3** | 10 cm |
-| GND (black) | breakout GND pad → BlackPill **G** | 10 cm |
-| SCL (orange) | breakout SCL pad → 150 Ω → **B6** | 10 cm |
-| SDA (blue) | breakout SDA pad → 150 Ω → **B7** | 10 cm |
+| VCC (red) | breakout tip pad → BlackPill **3V3** | 10 cm |
+| GND (black) | breakout sleeve pad → BlackPill **G** | 10 cm |
+| SCL (orange) | breakout ring 1 pad → 150–220 Ω → **B6** | 10 cm |
+| SDA (blue) | breakout ring 2 pad → 150–220 Ω → **B7** | 10 cm |
 | 4× button | switch → **B15 / B12 / B13 / B14** | 15 cm each |
 | 1× button GND | daisy-chained through all 4 switches → **G** | 20 cm |
 
@@ -84,15 +85,14 @@ Tin all wire ends.
 Solder the wires from the **top** side of the BlackPill and clip the tails underneath
 flush. The board sits only 2.5 mm above the floor.
 
-1. **150 Ω resistors:** solder one in-line in the SCL wire and one in the SDA wire, and
+1. **150–220 Ω resistors:** solder one in-line in the SCL wire and one in the SDA wire, and
    cover each with heat-shrink.
 2. **BlackPill:** solder 3V3, G, B6 (SCL) and B7 (SDA). Leave the button wires for later.
-3. **Breakout:** solder the four wires to the pads, matching **your measured pinout**
-   (see the table in [docs/WIRING.md](docs/WIRING.md)).
-4. **Pull-ups:** fit them only if `i2c_scan` reported `NO`. Put 4.7 kΩ from B6 to
-   3V3 and from B7 to 3V3, on the BlackPill side.
+3. **Breakout:** solder the four wires to the pads, matching the confirmed pinout
+   (tip = VCC, ring 1 = SCL, ring 2 = SDA, sleeve = GND; see [docs/WIRING.md](docs/WIRING.md)).
+4. **Pull-ups:** put 4.7 kΩ from B6 to 3V3 and from B7 to 3V3, on the BlackPill side.
 5. **Check, without the Navigator connected:** plug in USB and measure at the breakout pads:
-   VCC ≈ 3.3 V, GND 0 V, SCL/SDA ≈ 3.3 V (once pull-ups are present). **Never 5 V.**
+   VCC ≈ 3.3 V, GND 0 V, SCL/SDA ≈ 3.3 V (pull-ups). **Never 5 V.**
 
 ## 5. Mount the buttons in the lid
 

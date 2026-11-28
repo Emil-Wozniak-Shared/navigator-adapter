@@ -2,6 +2,11 @@
 
 Wersja angielska: [findings.md](findings.md).
 
+> **Aktualizacja (później 2026-11-28): rozwiązane.** Adapter przelutowany (A → 3V3, D → G,
+> B → 220 Ω → B6, C → 220 Ω → B7, 4,7 kΩ do 3V3). Bez Navigatora: A = 3,3 V, B/C = 3,3 V,
+> D = 0 V, `pull-ups at boot: SCL yes, SDA yes`. Z Navigatorem: `scan: 0x28`,
+> `Navigator bridge at 0x28: OK`. Czyli B = SCL, C = SDA. Dalsze sekcje to historia.
+
 **W skrócie:** pinout TRRS Navigatora ustaliliśmy testem diod. Okazało się, że adapter jest
 teraz **polutowany źle**. Zanim podłączysz Navigatora, trzeba go przelutować.
 

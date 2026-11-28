@@ -1,9 +1,9 @@
 # What to do: step by step
 
-Work through the steps in order; each one ends with a check. Don't skip step 3: it's
-the only thing standing between you and a damaged Navigator.
+Work through the steps in order; each one ends with a check.
 
-Current state: the firmware builds, the case model exists, and **the TRRS pinout is not measured yet**.
+Current state (2026-11-28): steps 1–5 are done. The TRRS pinout is confirmed, and the
+breadboard adapter passes `i2c_scan` (`Navigator bridge at 0x28: OK`). Next: step 6.
 
 ---
 
@@ -12,9 +12,8 @@ Current state: the firmware builds, the case model exists, and **the TRRS pinout
 - [ ] WeAct BlackPill v3.1 (STM32F411) + USB-C data cable
 - [ ] Adafruit 5764 TRRS breakout
 - [ ] ZSA Navigator + one of its TRRS cables
-- [ ] Your ErgoDox EZ ST, used only for measuring
 - [ ] Multimeter, soldering iron, thin wire
-- [ ] Prototyping extras: 2× 150 Ω resistors (series), 2× 4.7 kΩ resistors (pull-ups, maybe needed)
+- [ ] Prototyping extras: 2× 150–220 Ω resistors (series), 2× 4.7 kΩ resistors (pull-ups, required)
 - [ ] Optional: 3× 6×6 mm tact switches (right click, middle click, drag-scroll)
 - [ ] Optional: cheap USB logic analyser (makes debugging I2C much easier)
 
@@ -50,32 +49,19 @@ make build        # -> build/navigator_adapter_default.bin
 ✅ Check: the KEY button clicks like a mouse button.
 ❌ No `0483:df11` in `lsusb` in step 2: hold BOOT0 longer, or replug USB while holding BOOT0.
 
-## 3. Measure the TRRS pinout ⚠️ required
+## 3. TRRS pinout ✅ done
 
-ZSA doesn't publish it, so measure it on your ErgoDox EZ ST. Full details are in
-[docs/WIRING.md → "Finding the pinout"](docs/WIRING.md).
+Measured on 2026-11-28 with a diode test on the unpowered Navigator, then confirmed with
+`i2c_scan`. Details: [docs/findings.md](docs/findings.md) ([PL](docs/ustalenia.md)).
 
-1. Unplug the cable between the ErgoDox halves. Connect the **left half** to USB.
-2. Plug a TRRS cable into its jack and put the Adafruit breakout on the other end.
-3. Multimeter in DC volts, black probe on GND (USB shield). Measure the T, R1, R2 and S pads:
-   - **0 V** → GND
-   - **~3.3 V** → VCC, SDA or SCL
-4. On each ~3.3 V pad, put a **1 kΩ resistor to GND** and measure again:
-   - stays ~3.3 V → **VCC**
-   - drops below 1 V → **SDA or SCL** (which one doesn't matter yet)
-5. Write it down:
+| Plug contact (from the tip) | Signal |
+|---|---|
+| A, tip | **VCC 3.3 V** |
+| B, ring 1 | **SCL** |
+| C, ring 2 | **SDA** |
+| D, sleeve | **GND** |
 
-   | Pad | Signal |
-   |-----|--------|
-   | T   |        |
-   | R1  |        |
-   | R2  |        |
-   | S   |        |
-
-✅ Check: exactly one GND, one VCC, and two "drops below 1 V" pads.
-❗ If you measure **~5 V** anywhere, stop and tell Claude before going on.
-
-→ Send the table to Claude, which will update `docs/WIRING.md` and the diagram.
+Before soldering a new breakout, check with continuity which pad goes to which plug contact.
 
 ## 4. Wire the adapter
 
@@ -83,19 +69,20 @@ Follow [docs/wiring.svg](docs/wiring.svg). **USB unplugged while soldering and w
 
 | Breakout pad | → | BlackPill |
 |---|---|---|
-| VCC pad (from step 3) | → | **3V3** (never 5V) |
-| GND pad | → | **G** |
-| one I2C pad | → 150 Ω → | **B6** (SCL) |
-| other I2C pad | → 150 Ω → | **B7** (SDA) |
+| A, tip (VCC) | → | **3V3** (never 5V), no resistor |
+| D, sleeve (GND) | → | **G** |
+| B, ring 1 (SCL) | → 150–220 Ω → | **B6** |
+| C, ring 2 (SDA) | → 150–220 Ω → | **B7** |
+| — | 4.7 kΩ | **B6 → 3V3** and **B7 → 3V3** |
 
 - Don't solder pin headers. Solder wires straight into the holes and keep the tails under the board ≤ 2 mm (for the case).
 - Optional buttons: switch between **B15 / B12 / B13 / B14** and **G** (left / right / middle / drag-scroll).
   On the standalone base they sit in the lid right behind the ball, at the height of the core's crown.
-- Don't fit pull-ups yet; step 5 tells you whether you need them.
+- Fit the 4.7 kΩ pull-ups. They are confirmed to work; whether the Navigator has its own is untested.
 
-✅ Check, before connecting the Navigator: USB on, measure the breakout pads. VCC ≈ 3.3 V, GND 0 V.
+✅ Check, before connecting the Navigator: USB on, measure the breakout pads. A ≈ 3.3 V, B/C ≈ 3.3 V (pull-ups), D = 0 V.
 
-## 5. Test the wiring with the scan firmware
+## 5. Test the wiring with the scan firmware ✅ done (0x28 OK, no swap needed)
 
 1. Plug the Navigator into the breakout, **with USB unplugged**.
 2. Flash the test firmware (BOOT0 + NRST, or hold KEY while plugging in USB):

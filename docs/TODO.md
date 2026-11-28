@@ -20,27 +20,26 @@ Legend: `[x]` done · `[ ]` open · **(blocker)** must be done before the Naviga
 - [x] Topology: the Navigator sits on the keyboard's half-to-half TRRS I2C link (VCC/GND/SDA/SCL).
 - [x] Supply voltage: **3.3 V**. SC18IS606 max is 3.6 V, PAW3805EK max is 3.3 V, and ZSA supports only STM32 hosts.
 - [x] Logic levels: 3.3 V bus, driven directly by the STM32. No level shifter.
-- [ ] **(blocker)** Measure the TRRS pinout on the ErgoDox EZ ST using the procedure in `docs/WIRING.md`
-      ("Finding the pinout"). Only VCC/GND must be right; an SDA/SCL swap is harmless.
-- [ ] Pull-ups: measure VCC→SDA on the unpowered Navigator, or read the `i2c_scan` boot report.
-      Fit 4.7 kΩ to 3V3 if missing.
+- [x] TRRS pinout (2026-11-28, diode test + `i2c_scan`): tip = VCC 3.3 V, ring 1 = SCL (PB6),
+      ring 2 = SDA (PB7), sleeve = GND.
+- [x] Pull-ups: 4.7 kΩ to 3V3 fitted on the adapter; `i2c_scan` reports `SCL yes, SDA yes`.
+      Whether the Navigator has its own is untested, so keep them.
 - [x] Bring-up firmware: `i2c_scan` keymap (pull-up check, bus scan, LED at 0x28) builds.
 
 ## 2. Hardware build
 
-- [ ] Wire the TRRS breakout to the BlackPill according to the confirmed table (series resistors while prototyping)
-- [ ] Pull-ups (if needed)
+- [x] Wire the TRRS breakout to the BlackPill according to the confirmed table (220 Ω series resistors, breadboard)
+- [x] Pull-ups (4.7 kΩ to 3V3)
 - [ ] External buttons on B15/B12/B13/B14 (left/right/middle/drag-scroll; optional, A0 KEY works alone)
-- [ ] Bench test without the Navigator: SCL/SDA idle high at 3.3 V, VCC pin at the expected voltage
+- [x] Bench test without the Navigator: A = 3.3 V, B/C = 3.3 V (pull-ups), D = 0 V
 
 ## 3. Bring-up
 
-- [ ] Flash `i2c_scan` (`KEYMAP=i2c_scan make build flash`), run `qmk console`, and check for `0x28: OK`
-      (swap SDA/SCL if not)
+- [x] Flash `i2c_scan`, run `qmk console`: `scan: 0x28`, `Navigator bridge at 0x28: OK` (no swap needed)
 - [ ] Flash the default firmware (`make build flash`). Check `lsusb` shows `feed:4e41` and the KEY button clicks.
 - [ ] Connect the Navigator (unpowered), power on, check the cursor moves (`make monitor`)
 - [ ] If it doesn't: enable the console and use a logic analyser. Check the ACK at 0x28 and sensor ID 0x31.
-- [ ] Hot-plug test: unplug and replug the TRRS while running. Do this only if the pinout makes it safe; see WIRING.md.
+- [ ] Hot-plug test: unplug and replug the TRRS while running. The pinout is tip VCC / sleeve GND, so plugging slides the tip across every contact: keep doing it with USB unplugged.
 
 ## 4. Tuning
 

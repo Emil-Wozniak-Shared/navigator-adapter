@@ -83,9 +83,9 @@ build/                          firmware output (git-ignored)
 
 ## Constraints / risks
 
-* **Unverified electrical interface:** the TRRS pinout, the supply voltage and the
-  pull-ups. See [WIRING.md](WIRING.md) and [TODO.md](TODO.md). **Do not power the
-  Navigator until these are confirmed.**
+* **Electrical interface:** confirmed on 2026-11-28 (pinout, 3.3 V supply, 4.7 kΩ
+  pull-ups; bridge ACKs at 0x28). See [WIRING.md](WIRING.md). Whether the Navigator has
+  its own pull-ups is still untested.
 * The ZSA modules move fast: they had API changes in 2026-07 and recent wireless work.
   Bumping `ZSA_MODULES_REF` may break the patch.
 * The driver contains wireless/mirror logic (`0x5A`). It is harmless here: the probe of

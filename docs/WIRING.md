@@ -2,9 +2,9 @@
 
 ![Wiring diagram](wiring.svg)
 
-> **Status:** supply voltage decided (**3.3 V**). The TRRS contact assignment is **not
-> measured yet**; see "Finding the pinout" below. Don't connect the Navigator until the
-> VCC and GND contacts are confirmed.
+> **Status (2026-11-28): confirmed on hardware.** Tip = VCC 3.3 V, ring 1 = SCL, ring 2 =
+> SDA, sleeve = GND. Found with a diode test on the unpowered Navigator, then checked with
+> `i2c_scan` (`scan: 0x28`, `Navigator bridge at 0x28: OK`). Details: [findings.md](findings.md).
 
 ## What is known (research, 2026-11-27)
 
@@ -31,15 +31,21 @@
 
 | TRRS contact (Adafruit 5764 pad) | Signal | BlackPill pin | Notes |
 | --- | --- | --- | --- |
-| **TBD** | VCC  | 3V3 | **Never 5V.** |
-| **TBD** | GND  | GND | |
-| **TBD** | SCL  | PB6 | I2C1 SCL |
-| **TBD** | SDA  | PB7 | I2C1 SDA |
+| **Tip** (A) | VCC  | 3V3 | Direct, no resistor. **Never 5 V.** |
+| **Ring 1** (B) | SCL  | PB6 | 220 Ω series, 4.7 kΩ pull-up to 3V3 |
+| **Ring 2** (C) | SDA  | PB7 | 220 Ω series, 4.7 kΩ pull-up to 3V3 |
+| **Sleeve** (D) | GND  | G | |
+
+This is the plug contact order, counting from the tip. On the bench the bridge answered with
+B → PB6 and C → PB7, so no SDA/SCL swap was needed.
 
 TRRS cables are wired straight through, so a jack's contact assignment is the same on
 the keyboard, on the Navigator and on the adapter.
 
-### Finding the pinout (on your ErgoDox EZ ST)
+### Finding the pinout (reference; already done)
+
+The pinout above was found with a diode test on the unpowered Navigator
+(see [findings.md](findings.md)). The original procedure on an ErgoDox EZ ST is kept below.
 
 Only **VCC and GND** have to be right before you power anything. SDA and SCL are both
 open-drain with pull-ups, so swapping them can't damage anything; it just doesn't work.
@@ -71,6 +77,9 @@ Navigator; this is unknown.
 * Or let the firmware tell you: the `i2c_scan` keymap reports at boot whether each line
   is pulled up (see below).
 * If they're missing, fit **4.7 kΩ from SCL to 3V3 and from SDA to 3V3** on the adapter.
+* **Bench result:** the adapter has 4.7 kΩ pull-ups fitted (adapter side), and the bridge
+  answers at 0x28 with them. Whether the Navigator has its own pull-ups is untested, so keep
+  the 4.7 kΩ resistors.
 
 ### Safety
 
