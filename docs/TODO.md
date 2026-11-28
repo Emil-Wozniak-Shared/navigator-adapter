@@ -38,6 +38,8 @@ Legend: `[x]` done · `[ ]` open · **(blocker)** must be done before the Naviga
 - [x] Flash `i2c_scan`, run `qmk console`: `scan: 0x28`, `Navigator bridge at 0x28: OK` (no swap needed)
 - [ ] Flash the default firmware (`make build flash`). Check `lsusb` shows `feed:4e41` and the KEY button clicks.
 - [ ] Connect the Navigator (unpowered), power on, check the cursor moves (`make monitor`)
+- [ ] `debug` keymap shows `SCL=0 SDA=1`, all transfers time out (2026-11-28). Run the checks in
+      TROUBLESHOOTING.md ("SCL stuck low"). Suspect: the B6 contact.
 - [ ] If it doesn't: enable the console and use a logic analyser. Check the ACK at 0x28 and sensor ID 0x31.
 - [ ] Hot-plug test: unplug and replug the TRRS while running. The pinout is tip VCC / sleeve GND, so plugging slides the tip across every contact: keep doing it with USB unplugged.
 

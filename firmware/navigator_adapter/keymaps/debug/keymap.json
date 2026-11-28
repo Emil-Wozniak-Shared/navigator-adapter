@@ -1,0 +1,3 @@
+{
+    "modules": ["zsa/busdev", "zsa/defaults", "zsa/navigator_trackball"]
+}
