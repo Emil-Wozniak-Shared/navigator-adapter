@@ -47,29 +47,28 @@ nav: state=0 addr=0x50 timeouts=19 reports=0 id=ERR(-2) orient=ERR(-2)
 
 See [Troubleshooting](docs/TROUBLESHOOTING.md) ("All transfers time out").
 
-## Risks: check on your own hardware first
 
 > [!WARNING]
-> Urgent info that needs immediate user attention to avoid problems.
-
-This is a hobby project, confirmed on **one** set of hardware. It isn't supported or endorsed
-by ZSA. You build and use it at your own risk: a wiring mistake can damage the Navigator,
-which is expensive and hard to replace.
-
-* **Measure before you connect.** ZSA doesn't publish the TRRS pinout; it was measured on
-  one Navigator ([docs/findings.md](docs/findings.md)). Repeat the diode test on yours
-  and check the adapter with a meter, with nothing plugged into the jack: tip = 3.3 V,
-  sleeve = 0 V, rings = 3.3 V through the pull-ups. Bring up with `i2c_scan` before the
-  real firmware.
-* **3.3 V only.** The SC18IS606 bridge is rated to 3.6 V and the PAW3805EK sensor to 3.3 V.
-  Never wire the tip to 5 V or VBUS.
-* **Don't hot-plug the TRRS.** Plugging it in slides the tip (VCC) across every contact,
-  so a live plug briefly shorts 3.3 V to the I2C lines and GND. Connect or disconnect the
-  Navigator only with USB unplugged.
-* **Breadboard contacts are unreliable.** Loose B6/B7 contacts caused false readings during
-  bring-up. For permanent use, solder the adapter.
-* **Revisions may differ.** Another Navigator revision, BlackPill clone or TRRS breakout
-  may have different pinouts or pads. Verify everything yourself, don't assume it matches.
+> ## Risks: check on your own hardware first
+>
+> This is a hobby project, confirmed on **one** set of hardware. It isn't supported or endorsed
+> by ZSA. You build and use it at your own risk: a wiring mistake can damage the Navigator,
+> which is expensive and hard to replace.
+>
+> * **Measure before you connect.** ZSA doesn't publish the TRRS pinout; it was measured on
+>   one Navigator ([docs/findings.md](docs/findings.md)). Repeat the diode test on yours
+>   and check the adapter with a meter, with nothing plugged into the jack: tip = 3.3 V,
+>   sleeve = 0 V, rings = 3.3 V through the pull-ups. Bring up with `i2c_scan` before the
+>   real firmware.
+> * **3.3 V only.** The SC18IS606 bridge is rated to 3.6 V and the PAW3805EK sensor to 3.3 V.
+>   Never wire the tip to 5 V or VBUS.
+> * **Don't hot-plug the TRRS.** Plugging it in slides the tip (VCC) across every contact,
+>   so a live plug briefly shorts 3.3 V to the I2C lines and GND. Connect or disconnect the
+>   Navigator only with USB unplugged.
+> * **Breadboard contacts are unreliable.** Loose B6/B7 contacts caused false readings during
+>   bring-up. For permanent use, solder the adapter.
+> * **Revisions may differ.** Another Navigator revision, BlackPill clone or TRRS breakout
+>   may have different pinouts or pads. Verify everything yourself, don't assume it matches.
 
 ## Docs
 
