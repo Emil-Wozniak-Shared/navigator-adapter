@@ -4,30 +4,42 @@
 # dependencies = ["manifold3d>=3.0", "numpy"]
 # ///
 """
-Standalone trackball body: Navigator core pocket + cable bay + adapter electronics, inline.
+Standalone trackball body: Navigator core pocket, cable bay and a slim electronics box.
 
     uv run case/navigator_base.py           # -> case/stl/base_*.stl
     uv run case/navigator_base.py --list    # parameters + derived sizes
 
-Top view (x →):
+Top view (x →; the ball is nearest to you, +y is your left):
 
-    ┌───────────┬───────────┬──────────────────────────┐
-    │  ╭─────╮  │  cable    │ [jack] TRRS │ BlackPill   │◄ USB-C
-    │ │ core  │►│  bay      │             │             │
-    │  ╰─────╯  │  (lid)    │                           │
-    └───────────┴───────────┴──────────────────────────┘
+     ╭─────╮┌──────────────╮
+    │  core ││B15 ○  ○ B13   ╲____________________
+    │       ►   cable bay   [TRRS cradle]    KEY  │◄ USB-C
+    │       ││B12 ○  ○ B14   ╱‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
+     ╰─────╯└──────────────╯   ▔▔▔▔ BlackPill ▔▔▔▔ (on the floor, under the cradle
+                                                    and the back of the bay)
+
+Side view: everything behind the core is `rear_h` tall, so the lid and its buttons sit
+close to the core's crown. The BlackPill lies lengthwise on the floor, USB-C out the
+back. The TRRS breakout clips into a cradle under the lid, above the BlackPill, with
+its jack facing the cable bay.
+
+Nothing is loose:
+  BlackPill   two ledges over its back corners + USB-C in the back wall, two snap tabs
+              over its front edge, side guides, floor rails underneath
+  breakout    snap hooks in the cradle's side walls press it up against pads under
+              the lid (the jack is clamped between the pads and the hooks)
+  buttons     6x6 tact switches pressed into lid sockets
+  core        friction fit in its pocket + stop bar
 
 The pocket is cut from the core's real outline, taken from ZSA's Navigator design
 bundle (https://www.zsa.io/navigator). The bundle is downloaded to case/vendor/ on
-first run and is not committed. The core's flat face, where its TRRS jacks are, opens
-into the cable bay. A short TRRS cable goes from the core into the adapter's breakout
-jack, which faces the bay through the partition wall. The adapter tray and lid are the
-ones from adapter_case.py, turned around so that USB-C comes out at the back.
+first run and is not committed.
 
 Parts (print without supports):
-  base_bottom.stl    one-piece body: core pocket, cable bay, electronics tray
-  base_lid.stl       lid over bay + electronics (flipped: flat top on the bed)
-  key_plunger.stl    same as for the small case (from adapter_case.py)
+  base_bottom.stl        body: core pocket, cable bay, BlackPill mount, USB-C opening
+  base_lid.stl           lid (flipped: flat top on the bed): button sockets, TRRS cradle,
+                         BOOT0/NRST/LED holes, KEY plunger guide
+  base_key_plunger.stl   long KEY plunger for this lid (flange down)
 """
 import io
 import sys
@@ -50,21 +62,36 @@ P = dict(A.P)
 P.update(
     core_clear=0.3,       # gap around the core in its pocket (per side)
     core_wall=2.0,        # wall around the core pocket
-    bay_l=40.0,           # cable bay length (straight plug ~25 mm + 90° plug ~15 mm)
+    bay_l=24.0,           # cable bay: core face -> front of the TRRS cradle
+    button_zone=22.0,     # full-width part of the bay behind the core (holds the buttons)
+    taper_l=8.0,          # length of the taper from bay width to the slim box
+    bay_w=36.0,           # outer width of the bay (the buttons must fit inside its walls)
+    rear_h=22.0,          # height behind the core (lid underside); lid top = +lid_t
+    box_side_gap=0.95,    # room between cradle walls and box walls (the hooks flex into it)
+    # TRRS breakout in the lid cradle: jack up against pads under the lid, PCB below it
+    trrs_jack_h=5.2,      # jack body height above the breakout PCB              (MEASURE)
+    jack_pad_h=1.5,       # pads under the lid that the jack top presses against
+    hook=0.6,             # snap hook overlap onto a PCB edge
+    hook_ramp=1.5,        # lead-in ramp height
+    hook_w=6.0,           # width of each flexing hook tab
+    # BlackPill retention
+    ledge=1.0,            # back ledges reach this far over the PCB's back edge
+    ledge_v=(5.5, 8.0),   # ...between these distances from the PCB centreline (clear of USB-C and header pads)
+    snap_v=7.0,           # front snap tabs at +-this from the centreline (clear of the SWD pads)
+    snap_t=1.0, snap_w=5.0, snap_root=0.6,   # tab thickness / width; floor left under the tab
     stop_h=1.5,           # low bar in front of the core's flat face: keeps it in the pocket
     stop_t=1.6,
     fillet=3.0,           # rounding of the body outline
     feet=True, foot_d=8.5, foot_depth=0.8,   # recesses for stick-on rubber feet
-    # Buttons on the bay lid, right behind the ball: (pin, action, dx from the core face, dy
+    # Buttons on the lid, right behind the ball: (pin, action, dx from the core face, dy
     # from the centreline). +y is the user's left when the ball is nearest to you.
     # The centre strip stays free: the core's TRRS plug comes out there.
     base_buttons=(
-        ("B15", "left click",   7.0, 16.0),
-        ("B12", "right click",  7.0, -16.0),
-        ("B13", "middle click", 19.0, 13.0),
-        ("B14", "drag-scroll",  19.0, -13.0),
+        ("B15", "left click",   6.5, 10.5),
+        ("B12", "right click",  6.5, -10.5),
+        ("B13", "middle click", 17.0, 10.5),
+        ("B14", "drag-scroll",  17.0, -10.5),
     ),
-    wire_notch=(8.0, 5.0, 3.0),   # partition notch for button wires: y offset, width, depth
 )
 
 
@@ -116,107 +143,218 @@ def smooth(cs, r):
 
 
 def derived(p, core_placed):
-    d = A.derived(p)                                  # tray sizes (out_l, out_w, out_h, ...)
+    d = A.derived(p)
     bb = core_placed.bounding_box()
-    d["H"] = d["out_h"]                               # common body height (= tray height)
+    f = p["fit"]
+    d["H"] = d["out_h"]                               # height around the core pocket
+    d["Hr"] = Hr = p["rear_h"]                        # height behind the core (lid underside)
     d["pocket_depth"] = d["H"] - p["floor"]
     d["core_x0"], d["core_x1"] = bb[0], bb[3]         # x1 = flat face
+    d["core_top"] = bb[5]
     d["Wc"] = (bb[4] - bb[1]) + 2 * (p["core_clear"] + p["core_wall"])
     d["yC"] = d["Wc"] / 2
-    d["bay_x0"] = d["core_x1"] + p["core_clear"]      # bay starts at the core face
-    d["part_x"] = d["bay_x0"] + p["bay_l"]            # partition = tray's jack end wall
-    d["tray_dx"] = d["part_x"] + d["out_l"]           # mirror(x) then translate by this
-    d["tray_dy"] = d["yC"] - d["out_w"] / 2
-    d["total_l"] = d["part_x"] + d["out_l"]
+    d["bay_x0"] = d["core_x1"] + p["core_clear"]
+    d["rear_x0"] = d["core_x1"] - 12                  # where the tall part starts
+    d["wide_x1"] = d["bay_x0"] + p["button_zone"]     # taper starts here...
+    d["slim_x0"] = d["wide_x1"] + p["taper_l"]        # ...and the slim box here
+    d["cradle_x0"] = d["bay_x0"] + p["bay_l"]
+    # TRRS cradle (jack edge at jx, facing -x)
+    d["jx"] = d["cradle_x0"] + p["trrs_end_wall"] + f
+    d["cradle_x1"] = d["jx"] + p["trrs_l"] + f + 1.2
+    d["cradle_hw"] = p["trrs_w"] / 2 + f + 1.2         # outer half width
+    d["jack_top"] = Hr - p["jack_pad_h"]
+    d["trrs_pcb_top"] = d["jack_top"] - p["trrs_jack_h"]
+    d["trrs_pcb_bot"] = d["trrs_pcb_top"] - p["trrs_t"]
+    d["jack_z"] = d["trrs_pcb_top"] + p["trrs_jack_z"]
+    d["cradle_z0"] = d["trrs_pcb_bot"] - 0.05 - p["hook_ramp"]
+    # slim box: inner width fits the BlackPill and the cradle + hook flex room
+    d["box_in_hw"] = max(p["pill_w"] / 2 + f, d["cradle_hw"] + p["box_side_gap"])
+    d["Ws"] = 2 * (d["box_in_hw"] + p["wall"])
+    # BlackPill lengthwise, USB-C at the back. Its back end must leave the KEY plunger
+    # tube clear of the cradle; its front end reaches under the back of the bay.
+    key_u = p["key_xy"][0]
+    d["px1"] = d["cradle_x1"] + 0.5 + (p["key_hole_d"] + 2.4) / 2 + key_u   # USB edge of the PCB
+    d["px0"] = d["px1"] - p["pill_l"]
+    d["total_l"] = d["px1"] + p["usb_overhang"] + p["wall"]
+    d["pill_z0"] = p["floor"] + p["pill_standoff"]
+    d["pill_top"] = d["pill_z0"] + p["pill_t"]
     return d
 
 
-def place_tray_part(m, d):
-    return m.mirror([1, 0, 0]).translate([d["tray_dx"], d["tray_dy"], 0])
+def pill_xy(p, d, uv):
+    """BlackPill coordinates (u from the USB edge, v from the centreline) -> body x, y."""
+    u, v = uv
+    return d["px1"] - u, d["yC"] - v
 
 
 # ---------------------------------------------------------------- body outline
 def outline(p, d, core_placed):
     core_fp = core_placed.trim_by_plane([0, 0, -1], -(p["floor"] + d["pocket_depth"])).project()
     core_part = core_fp.offset(p["core_clear"] + p["core_wall"], JoinType.Round)
-    bay = (rect(d["core_x1"] - 12, d["yC"] - d["Wc"] / 2, d["bay_x0"] + 8, d["yC"] + d["Wc"] / 2)
-           + rect(d["part_x"], d["yC"] - d["out_w"] / 2, d["part_x"] + 1, d["yC"] + d["out_w"] / 2)).hull()
-    tray = rect(d["part_x"], d["yC"] - d["out_w"] / 2, d["total_l"], d["yC"] + d["out_w"] / 2)
-    return smooth(core_part + bay, p["fillet"]) + tray, core_fp
+    yC, Wc, Ws = d["yC"], d["Wc"], d["Ws"]
+    Wb = p["bay_w"]
+    wide = rect(d["rear_x0"], yC - Wb / 2, d["wide_x1"], yC + Wb / 2)
+    slim = rect(d["slim_x0"], yC - Ws / 2, d["total_l"], yC + Ws / 2)
+    taper = (wide + rect(d["slim_x0"], yC - Ws / 2, d["slim_x0"] + 1, yC + Ws / 2)).hull()
+    return smooth(core_part + taper + slim, p["fillet"]), core_fp
+
+
+def rear_zone(d):
+    return rect(d["rear_x0"], -50, d["total_l"] + 5, d["Wc"] + 50)
+
+
+def tri_x(x0, z0, dx, dz, y0, y1):
+    """Right-triangle prism in the x-z plane: corner (x0, z0), legs dx and dz, from y0 to y1."""
+    tri = CrossSection([[[0, 0], [dx, 0], [0, dz]]] if dx * dz > 0 else [[[0, 0], [0, dz], [dx, 0]]])
+    return tri.extrude(y1 - y0).rotate([90, 0, 0]).translate([x0, y1, z0])
+
+
+def tri_y(y0, z0, dy, dz, x0, x1):
+    """Right-triangle prism in the y-z plane: corner (y0, z0), legs dy and dz, from x0 to x1."""
+    tri = CrossSection([[[0, 0], [dy, 0], [0, dz]]] if dy * dz > 0 else [[[0, 0], [0, dz], [dy, 0]]])
+    return tri.extrude(x1 - x0).rotate([90, 0, 90]).translate([x0, y0, z0])
 
 
 # ---------------------------------------------------------------- parts
 def base_bottom(p, d, core_placed):
-    H = d["H"]
+    H, Hr, f = d["H"], d["Hr"], p["fit"]
+    yC = d["yC"]
     full, core_fp = outline(p, d, core_placed)
-    r = p["corner_r"]
-    front = (full ^ rect(-1, -1, d["part_x"] + r, d["Wc"] + 1)).extrude(H)
+    zone = rear_zone(d)
+    body = full.extrude(H) + (full ^ zone).extrude(Hr)
 
     # core pocket (the core's own footprint + clearance), open on top
-    front -= (core_fp.offset(p["core_clear"], JoinType.Round).extrude(H + 2)
-              .translate([0, 0, p["floor"]]))
-    # cable bay: inside of the outline between core face and partition
-    inner = full.offset(-p["wall"], JoinType.Round)
-    bay_cs = inner ^ rect(d["core_x1"] - 6, -1, d["part_x"], d["Wc"] + 1)
-    front -= bay_cs.extrude(H + 2).translate([0, 0, p["floor"]])
-    # where the tray overlaps, clear its cavity (the tray adds its own features back)
-    t_in = d["in_w"] / 2
-    front -= A.box(d["part_x"] + p["trrs_end_wall"], d["yC"] - t_in, p["floor"],
-                   d["part_x"] + r + 2, d["yC"] + t_in, H + 2)
+    body -= core_fp.offset(p["core_clear"], JoinType.Round).extrude(Hr + 2).translate([0, 0, p["floor"]])
+    # above the pocket wall, the tall part must also clear the core's full outline (the
+    # core is wider up there); below it the pocket wall stays closed
+    core_all = core_placed.project().offset(p["core_clear"], JoinType.Round)
+    body -= (core_all ^ zone).extrude(Hr + 2).translate([0, 0, H])
+    # one cavity: cable bay + electronics
+    inner = full.offset(-p["wall"], JoinType.Round) ^ rect(d["core_x1"] - 6, -50, d["total_l"] + 5, d["Wc"] + 50)
+    body -= inner.extrude(Hr + 2).translate([0, 0, p["floor"]])
 
     # low stop bar in front of the core's flat face
-    front += A.box(d["core_x1"] + p["core_clear"], d["yC"] - 13, p["floor"] - 0.01,
-                   d["core_x1"] + p["core_clear"] + p["stop_t"], d["yC"] + 13, p["floor"] + p["stop_h"])
+    body += A.box(d["bay_x0"], yC - 13, p["floor"] - 0.01, d["bay_x0"] + p["stop_t"], yC + 13, p["floor"] + p["stop_h"])
 
-    tray = place_tray_part(A.bottom(p, A.derived(p)), d)
-    body = front + tray
-
-    # re-cut the jack hole through the partition (the front solid overlapped it)
-    jz = d["trrs_z0"] + p["trrs_t"] + p["trrs_jack_z"]
-    body -= A.cyl_x(d["part_x"] - 1, d["yC"] - p["trrs_jack_y"], jz, p["trrs_end_wall"] + 2, p["trrs_hole_d"])
-
-    ny, nw, nd = p["wire_notch"]
-    body -= A.box(d["part_x"] - 1, d["yC"] + ny - nw / 2, H - nd, d["part_x"] + p["trrs_end_wall"] + 1,
-                  d["yC"] + ny + nw / 2, H + 1)
+    # ---- BlackPill mount
+    px0, px1, pz0, ptop = d["px0"], d["px1"], d["pill_z0"], d["pill_top"]
+    hw = p["pill_w"] / 2
+    for v in (-5.0, 5.0):                                  # rails between the header rows
+        body += A.box(px0 + 4, yC + v - 0.75, p["floor"] - 0.01, px1 - 4, yC + v + 0.75, pz0)
+    for xg in (px0 + 3, px1 - 12):                         # side guides (PCB edges only)
+        for sgn in (-1, 1):
+            y_in = yC + sgn * (hw + f)
+            y_out = yC + sgn * (d["box_in_hw"] + 0.01)
+            body += A.box(xg, min(y_in, y_out), p["floor"] - 0.01, xg + 5, max(y_in, y_out), ptop)
+    # back ledges over the PCB corners beside the USB-C (from the back wall)
+    wall_in = px1 + p["usb_overhang"]
+    lx0 = px1 - p["ledge"]
+    for sgn in (-1, 1):
+        ya, yb = yC + sgn * p["ledge_v"][0], yC + sgn * p["ledge_v"][1]
+        body += A.box(lx0, min(ya, yb), ptop + 0.05, wall_in + 0.01, max(ya, yb), ptop + 1.25)
+        body += tri_x(wall_in + 0.01, ptop + 1.25, -(wall_in - lx0), 1.2, min(ya, yb), max(ya, yb))  # 45° top
+    # front snap tabs: thin cantilevers from a thinned floor, hook over the PCB front edge
+    tx1 = px0 - f                       # tab face touching the PCB edge
+    tx0 = tx1 - p["snap_t"]
+    for sgn in (-1, 1):
+        yc = yC + sgn * p["snap_v"]
+        ya, yb = yc - p["snap_w"] / 2, yc + p["snap_w"] / 2
+        body -= A.box(tx0 - 0.6, ya - 0.6, p["snap_root"], tx1 + 0.6, yb + 0.6, p["floor"] + 0.01)
+        tab = A.box(tx0, ya, p["snap_root"] - 0.01, tx1, yb, ptop + 0.05 + 1.6)
+        tab += tri_x(tx1 - 0.01, ptop + 0.05, p["hook"] + 0.01, 1.6, ya, yb)       # hook + lead-in
+        body += tab
+    # USB-C opening in the back wall
+    slot = A.usb_slot(p, {"out_w": 2 * yC, "pill_z0": pz0})
+    body -= slot.mirror([1, 0, 0]).translate([d["total_l"], 0, 0])
 
     if p["feet"]:
         fr = p["foot_d"] / 2 + 3
         cx = (d["core_x0"] + d["core_x1"]) / 2
-        spots = [(cx - 8, d["yC"] - d["Wc"] / 2 + fr), (cx - 8, d["yC"] + d["Wc"] / 2 - fr),
-                 (d["total_l"] - fr - 1, d["yC"] - d["out_w"] / 2 + fr - 1),
-                 (d["total_l"] - fr - 1, d["yC"] + d["out_w"] / 2 - fr + 1)]
+        spots = [(cx - 8, yC - d["Wc"] / 2 + fr), (cx - 8, yC + d["Wc"] / 2 - fr),
+                 (d["total_l"] - fr, yC - d["Ws"] / 2 + fr - 0.5), (d["total_l"] - fr, yC + d["Ws"] / 2 - fr + 0.5)]
         for x, y in spots:
             body -= A.cyl_z(x, y, -1, p["foot_depth"] + 1, p["foot_d"])
     return body
 
 
+def trrs_cradle(p, d):
+    """Cradle hanging under the lid: jack up against pads, PCB below, held by snap hooks."""
+    Hr, f, yC = d["Hr"], p["fit"], d["yC"]
+    x0, x1 = d["jx"], d["jx"] + p["trrs_l"]
+    tw = p["trrs_w"] / 2
+    z0, ohw = d["cradle_z0"], d["cradle_hw"]
+    outer = A.box(d["cradle_x0"], yC - ohw, z0, d["cradle_x1"], yC + ohw, Hr + 0.01)
+    cav = A.box(x0 - f, yC - tw - f, z0 - 1, x1 + f, yC + tw + f, Hr)
+    c = outer - cav
+    c -= A.cyl_x(d["cradle_x0"] - 1, yC + p["trrs_jack_y"], d["jack_z"], p["trrs_end_wall"] + 2, p["trrs_hole_d"])
+    # pads the jack top presses against
+    for px in (x0 + 3, x0 + 10):
+        c += A.box(px - 2, yC - 2.5, d["jack_top"], px + 2, yC + 2.5, Hr + 0.01)
+    # snap hooks: a tab in each side wall, freed by two slits, hook under the PCB edge
+    xm = (x0 + x1) / 2
+    hz = d["trrs_pcb_bot"] - 0.05
+    for sgn in (-1, 1):
+        y_in = yC + sgn * (tw + f)
+        y_out = yC + sgn * ohw
+        for xs in (xm - p["hook_w"] / 2 - 0.8, xm + p["hook_w"] / 2):
+            c -= A.box(xs, min(y_in, y_out) - 0.5, z0 - 1, xs + 0.8, max(y_in, y_out) + 0.5, Hr - p["jack_pad_h"])
+        c += tri_y(y_in + sgn * 0.01, hz, -sgn * (p["hook"] + 0.01), -p["hook_ramp"],
+                   xm - p["hook_w"] / 2, xm + p["hook_w"] / 2)
+    return c
+
+
+def key_geom(p, d):
+    btn_top = d["pill_top"] + p["button_h"]
+    tube_z0 = btn_top + p["key_flange_t"] + 1.5
+    return btn_top, tube_z0
+
+
 def base_lid(p, d, core_placed):
-    H = d["H"]
+    Hr = d["Hr"]
     full, _ = outline(p, d, core_placed)
-    r = p["corner_r"]
-    # plate over the bay, up to (and overlapping) the tray lid
-    plate_cs = full ^ rect(d["bay_x0"], -1, d["part_x"] + r + 1, d["Wc"] + 1)
-    plate = plate_cs.extrude(p["lid_t"]).translate([0, 0, H])
-    # lip along the bay's side walls only (not at the core face, not near the jack)
+    zone = rear_zone(d)
+    core_all = core_placed.project().offset(p["core_clear"], JoinType.Round)
+    plate = ((full ^ zone) - core_all).extrude(p["lid_t"]).translate([0, 0, Hr])
+    # press-fit lip along the walls (not at the core, not beside the cradle's hooks)
     f = p["lid_fit"]
-    ring = (full.offset(-p["wall"] - f, JoinType.Round)
-            - full.offset(-p["wall"] - f - 1.2, JoinType.Round))
-    ring ^= rect(d["bay_x0"] + 4, -1, d["part_x"] - 4, d["Wc"] + 1)
-    lip = ring.extrude(p["lid_lip_h"]).translate([0, 0, H - p["lid_lip_h"]])
-    # the tray lid without its own button sockets (they move to the bay, near the ball)
-    tray_lid = place_tray_part(A.lid(dict(p, ext_buttons=False), A.derived(p)), d)
-    lid = plate + lip + tray_lid
-    # let the button wires pass the tray lid's lip behind the partition notch
-    lid -= A.box(d["part_x"], d["yC"] - 14, H - p["lid_lip_h"] - 1, d["part_x"] + 4, d["yC"] + 14, H)
+    inner = full.offset(-p["wall"], JoinType.Round)
+    ring = inner.offset(-f, JoinType.Round) - inner.offset(-f - 1.2, JoinType.Round)
+    ring ^= rect(d["bay_x0"] + 4, -50, d["total_l"] + 5, d["Wc"] + 50)
+    ring -= rect(d["cradle_x0"] - 1, -50, d["cradle_x1"] + 1, d["Wc"] + 50)
+    lid = plate + ring.extrude(p["lid_lip_h"]).translate([0, 0, Hr - p["lid_lip_h"]])
+
+    lid += trrs_cradle(p, d)
+
+    # BlackPill access: BOOT0 / NRST paper-clip holes, LED window, KEY plunger with guide tube
+    for key, dia in (("boot0_xy", p["poke_d"]), ("nrst_xy", p["poke_d"]), ("led_xy", p["led_d"])):
+        x, y = pill_xy(p, d, p[key])
+        lid -= A.cyl_z(x, y, Hr - 3, p["lid_t"] + 6, dia)
+    kx, ky = pill_xy(p, d, p["key_xy"])
+    _, tube_z0 = key_geom(p, d)
+    lid += A.cyl_z(kx, ky, tube_z0, Hr - tube_z0 + 0.01, p["key_hole_d"] + 2.4)
+    lid -= A.cyl_z(kx, ky, tube_z0 - 1, Hr - tube_z0 + p["lid_t"] + 2, p["key_hole_d"])
 
     s = p["tact_body"]
     for _pin, _what, dx, dy in p["base_buttons"]:
         x, y = d["bay_x0"] + dx, d["yC"] + dy
-        sock_o = A.box(x - s / 2 - 1, y - s / 2 - 1, H - p["tact_socket_depth"], x + s / 2 + 1, y + s / 2 + 1, H + 0.01)
-        sock_i = A.box(x - s / 2, y - s / 2, H - p["tact_socket_depth"] - 1, x + s / 2, y + s / 2, H + 0.02)
+        sock_o = A.box(x - s / 2 - 1, y - s / 2 - 1, Hr - p["tact_socket_depth"], x + s / 2 + 1, y + s / 2 + 1, Hr + 0.01)
+        sock_i = A.box(x - s / 2, y - s / 2, Hr - p["tact_socket_depth"] - 1, x + s / 2, y + s / 2, Hr + 0.02)
         lid = lid + (sock_o - sock_i)
-        lid -= A.cyl_z(x, y, H - 1, p["lid_t"] + 2, p["tact_stem_d"])
+        lid -= A.cyl_z(x, y, Hr - 1, p["lid_t"] + 2, p["tact_stem_d"])
     return lid
+
+
+def base_key_plunger(p, d):
+    btn_top, _ = key_geom(p, d)
+    length = d["Hr"] + p["lid_t"] + p["key_stick_out"] - (btn_top - 0.3)   # 0.3 = pre-load
+    return (A.cyl_z(0, 0, 0, length, p["key_pin_d"])
+            + A.cyl_z(0, 0, 0, p["key_flange_t"], p["key_flange_d"]))
+
+
+def pill_envelope(p, d):
+    """BlackPill PCB + its tallest parts, for clearance checks."""
+    hw = p["pill_w"] / 2
+    return A.box(d["px0"], d["yC"] - hw, d["pill_z0"], d["px1"], d["yC"] + hw, d["pill_top"] + p["pill_parts_h"])
 
 
 # ---------------------------------------------------------------- main
@@ -234,8 +372,9 @@ def main():
         return
     out = HERE / "stl"
     out.mkdir(exist_ok=True)
-    lid_print = lid.mirror([0, 0, 1]).translate([0, 0, d["H"] + p["lid_t"]])
+    lid_print = lid.mirror([0, 0, 1]).translate([0, 0, d["Hr"] + p["lid_t"]])
     parts = {"base_bottom": bottom, "base_lid": lid_print,
+             "base_key_plunger": base_key_plunger(p, d),
              "base_assembly_preview": bottom + lid}
     for name, m in parts.items():
         if m.status().name != "NoError" or m.is_empty():
@@ -244,10 +383,25 @@ def main():
         bb = m.bounding_box()
         print(f"{name:22s} {bb[3]-bb[0]:6.1f} x {bb[4]-bb[1]:5.1f} x {bb[5]-bb[2]:5.1f} mm"
               f"  vol {m.volume()/1000:5.1f} cm³  -> stl/{name}.stl")
-    # does the core fit?  (clearance check: core must not intersect the body)
-    hit = (core ^ bottom).volume()
-    print(f"core/body overlap: {hit:.3f} mm³ {'OK' if hit < 0.5 else 'COLLISION'}")
-    print(f"core top {core.bounding_box()[5]:.1f} mm above the desk; rest of the body {d['H'] + p['lid_t']:.1f} mm")
+    s_hw = p["tact_body"] / 2 + 1
+    room = p["bay_w"] / 2 - p["wall"] - p["lid_fit"] - 1.2
+    for pin, _w, _dx, dy in p["base_buttons"]:
+        if abs(dy) + s_hw > room:
+            print(f"WARNING: {pin} socket hits the bay wall/lip (|dy| <= {room - s_hw:.1f})")
+        if _dx + s_hw > p["button_zone"] - 0.5:
+            print(f"WARNING: {pin} socket reaches into the taper (dx <= {p['button_zone'] - 0.5 - s_hw:.1f})")
+    # clearance checks
+    pill = pill_envelope(p, d)
+    for what, a, b in (("core/body", core, bottom), ("core/lid", core, lid), ("body/lid", bottom, lid),
+                       ("BlackPill/lid", pill, lid)):
+        hit = (a ^ b).volume()
+        print(f"{what:10s} overlap: {hit:.3f} mm³ {'OK' if hit < 0.5 else 'COLLISION'}")
+    gap = d["cradle_z0"] - (d["pill_top"] + p["pill_parts_h"])
+    print(f"TRRS cradle bottom {d['cradle_z0']:.1f} mm, {gap:.1f} mm above the BlackPill parts;"
+          f" jack centre {d['jack_z']:.1f} mm")
+    print(f"BlackPill reaches {d['cradle_x0'] - d['px0']:.1f} mm under the bay")
+    print(f"core top {d['core_top']:.1f} mm; lid top / buttons {d['Hr'] + p['lid_t']:.1f} mm;"
+          f" body {d['total_l']:.1f} mm long, {d['Wc']:.1f} wide at the ball, bay {p['bay_w']:.1f}, {d['Ws']:.1f} at the back")
 
 
 if __name__ == "__main__":

@@ -54,9 +54,15 @@ Legend: `[x]` done · `[ ]` open · **(blocker)** must be done before the Naviga
 - [x] Parametric case model (`case/`, `make case`): tray + press-fit lid + KEY plunger
 - [ ] Measure button/LED/USB/jack positions on the real boards; update `case/adapter_case.py` (see `case/README.md`)
 - [ ] Test-print the lid, then the tray; adjust `lid_fit`
-- [x] Standalone base with the Navigator core pocket (`case/navigator_base.py`), inline layout
+- [x] Standalone base with the Navigator core pocket (`case/navigator_base.py`)
+- [x] Rework the base: BlackPill lengthwise on the floor (USB-C at the back), TRRS breakout
+      clipped under the lid above it, 24 × 36 mm cable bay with the buttons in a 2 × 2 grid, slim 25.6 mm box at
+      the back, buttons at 23.6 mm
+      (171 → 118 mm long); every board is held by clips/ledges, nothing loose
+- [ ] Print-test the snap fits: BlackPill front tabs + back ledges, TRRS cradle hooks
+      (check `trrs_jack_h`, `hook`, `snap_t`); check the angled plug clears the BlackPill
 - [ ] Test-fit the core in a printed pocket (print just the core end first); adjust `core_clear`
-- [ ] Find the jack positions on the core's flat face; check the cable fits in the bay (`bay_l`)
+- [ ] Find the jack positions on the core's flat face; check the cable fits in the 24 mm bay (`bay_l`)
 - [ ] Persist CPI in EEPROM (wear-leveling on F411 flash), if wanted
 - [ ] Upstream-friendly: report the `bool` init mismatch and the `keyboards/zsa/common` path to ZSA
 - [ ] Revisit the ErgoDox EZ build once the cause is confirmed (see TROUBLESHOOTING.md)

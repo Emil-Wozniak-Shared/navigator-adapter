@@ -90,7 +90,7 @@ Follow [docs/wiring.svg](docs/wiring.svg). **USB unplugged while soldering and w
 
 - Don't solder pin headers. Solder wires straight into the holes and keep the tails under the board ≤ 2 mm (for the case).
 - Optional buttons: switch between **B15 / B12 / B13 / B14** and **G** (left / right / middle / drag-scroll).
-  On the standalone base they sit in the lid right behind the ball; route the wires through the notch in the partition.
+  On the standalone base they sit in the lid right behind the ball, at the height of the core's crown.
 - Don't fit pull-ups yet; step 5 tells you whether you need them.
 
 ✅ Check, before connecting the Navigator: USB on, measure the breakout pads. VCC ≈ 3.3 V, GND 0 V.
@@ -132,7 +132,7 @@ Tuning, in `firmware/navigator_adapter/config.h`, then rebuild and flash:
 
 Choose one:
 - **Standalone base**: the Navigator core sits in the body, so it's a complete desk trackball.
-  Files `base_bottom.stl` + `base_lid.stl`. Needs a short TRRS cable (10–15 cm, e.g. ZSA's short one).
+  Files `base_bottom.stl` + `base_lid.stl` + `base_key_plunger.stl` (118 mm long; 49.5 mm wide at the ball, 36 mm at the bay, 25.6 mm at the back). Needs a short TRRS cable (10–15 cm) with angled plugs: the cable bay is only 24 mm long.
   Print a test strip of the core end first and check the core drops in (`core_clear`).
 - **Small case**: just the adapter box. Files `case_bottom.stl` + `case_lid.stl`.
 
