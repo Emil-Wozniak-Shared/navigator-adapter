@@ -1,6 +1,7 @@
 # Bring-up findings (2026-11-28)
 
 Measurements and conclusions from the first hardware bring-up session.
+Polish version: [ustalenia.md](ustalenia.md).
 **Status: Navigator pinout determined by diode test. Adapter is currently wired WRONG and
 must be rewired before the Navigator is connected.**
 
