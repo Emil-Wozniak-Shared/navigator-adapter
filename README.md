@@ -49,6 +49,9 @@ See [Troubleshooting](docs/TROUBLESHOOTING.md) ("All transfers time out").
 
 ## Risks: check on your own hardware first
 
+> [!WARNING]
+> Urgent info that needs immediate user attention to avoid problems.
+
 This is a hobby project, confirmed on **one** set of hardware. It isn't supported or endorsed
 by ZSA. You build and use it at your own risk: a wiring mistake can damage the Navigator,
 which is expensive and hard to replace.
