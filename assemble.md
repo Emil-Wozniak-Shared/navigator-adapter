@@ -18,7 +18,7 @@ For the small adapter-only case, follow sections 3–4 and 8 only.
   ╭───╮ ┌────────┬──────────────────────────────────╮
  │ball│ │  plug  │ [B15] [B13]   breakout (floor)    │
  │    ► │  bay   │                                   │◄ USB-C
-  ╰───╯ │ 13 mm  │ [B12] [B14]   BlackPill (floor)  KEY BOOT0 NRST LED
+  ╰───╯ │ 13 mm  │ [B12] [B14]   BlackPill (floor)  BOOT0 NRST
         └────────┴──────────────────────────────────╯
 
  side view (section)
@@ -36,10 +36,9 @@ For the small adapter-only case, follow sections 3–4 and 8 only.
 |---|---|---|
 | 1 | Printed `case/base_v3/stl/base_bottom.stl` | open side up, no supports; PETG preferred (thin snap tabs) |
 | 1 | Printed `case/base_v3/stl/base_lid.stl` | flat top on the bed |
-| 1 | Printed `case/base_v3/stl/base_key_plunger.stl` | flange down (11.6 mm; the other plungers are for other cases) |
 | 1 | ZSA Navigator core (trackball) | |
 | 1 | WeAct BlackPill v3.1, **no pin headers** | flashed and tested |
-| 1 | Adafruit 5764 TRRS breakout | |
+| 1 | Adafruit 5764 TRRS breakout | held on two pegs through its mounting holes |
 | 1 | Short TRRS cable, 10–15 cm | **angled (90°) plugs at both ends**: both plugs share the 13 mm plug bay |
 | 4 | Kailh Choc v1 switches (+ spares) | linear, tactile or clicky; rated about 50M presses |
 | 4 | Choc v1 1u keycaps | e.g. MBK or Chocfox; MX keycaps don't fit |
@@ -66,9 +65,12 @@ Tools: soldering iron, flush cutters, wire stripper, multimeter, tweezers, calip
 4. **Lid test fit:** press the lid on. It should snap in by friction.
    - Too tight → raise `lid_fit`; too loose → lower it.
 5. **Hole positions:** lay the BlackPill on its rails and put the lid on. Check that you
-   can see the KEY, BOOT0, NRST and LED through their holes. If they're off, measure
-   and fix `key_xy` / `boot0_xy` / `nrst_xy` / `led_xy` in `case/adapter_case.py`.
-6. Take the core out again for now.
+   can reach BOOT0 and NRST through their two holes with a paper clip. If they're off,
+   measure and fix `boot0_xy` / `nrst_xy` in `case/base_v3/navigator_base.py`. (The onboard
+   KEY and the LEDs end up under the front-right key, so v3 has no plunger or LED window.)
+6. **Breakout pegs:** the two pegs must go through the breakout's mounting holes. If
+   they're too tight, lower `trrs_peg_d`; measure the holes and set `trrs_mh_d`.
+7. Take the core out again for now.
 
 ## 3. Prepare the wires
 
@@ -114,7 +116,7 @@ flush. The board sits only 2.5 mm above the floor.
    | back-right | **B14** | hold = drag-scroll |
 
 3. **Trim the pins to about 1.5 mm** after soldering. Untrimmed pins end only about
-   1.2 mm above the breakout's jack and the BlackPill's tallest parts.
+   0.9 mm above the breakout's jack (the BlackPill's parts under the keys are lower).
 4. Press the keycaps on.
 
 ## 6. Install the electronics
@@ -123,18 +125,20 @@ Both boards clip onto the floor; no glue or tape needed. Seen with the ball near
 you, the **BlackPill** goes along the right wall and the **breakout** along the left
 wall. A 1 mm rib between them guides both.
 
-1. **BlackPill:** components up, USB-C toward the back wall.
+1. **BlackPill:** components up, USB-C toward the back wall. Its wire tails underneath
+   must stay ≤ 2 mm (it sits 2.5 mm above the floor).
    1. Tilt it front-end up and push the USB-C end into the back wall, so the USB-C
       sits in the opening and the PCB's back corners slide under the two **ledges**.
    2. Press the front end down. The two thin **snap tabs** in front of it bend forward
       and click over the PCB's front edge.
    - To remove it, bend both snap tabs forward with a flat screwdriver and lift the front.
-2. **Breakout:** jack toward the core (the plug bay), components up. Push it back
-   against the **back stop**, then press the front down until its two snap tabs click
-   over the PCB's front corners, beside the jack.
-   - The back stop takes the force of plugging the cable in; the tabs keep it from
-     lifting when you pull the plug out.
-3. The snap tabs are thin (1 mm): print in PETG if you can, and don't bend them far.
+2. **Breakout:** jack toward the core (the plug bay), components up, the pad row at the
+   back. Lower it so the two **pegs** go through its mounting holes next to the jack; it
+   rests on two pads at the front and two narrow strips at the back corners, 1.5 mm
+   above the floor. Keep the solder tails of the pad row ≤ 1.2 mm.
+   - The pegs and the back stop take the force of plugging and unplugging the cable.
+   - If it lifts, melt the peg tips slightly with the soldering iron (heat-staking).
+3. The BlackPill snap tabs are thin (1 mm): print in PETG if you can, and don't bend them far.
 4. **Key wires:** solder them to **B15, B12, B13, B14** and **G** on the BlackPill. Route
    them flat over the boards: there are about 4 mm between the tallest parts and the
    switch housings.
@@ -163,29 +167,25 @@ wall. A 1 mm rib between them guides both.
          correct on the tested unit; else set `NAVIGATOR_TRACKBALL_ROTATION`)
    - [ ] B15 = left, B12 = right, B13 = middle
    - [ ] holding B14 while rolling = scroll
-   - [ ] onboard KEY = left click
 5. Unplug USB.
 
 ## 9. Close it
 
-1. Push the **KEY plunger** up into the guide tube under the lid, flange down. Hold it
-   there with a finger while you turn the lid over, so it lands on the KEY button.
-2. Press the lid on, starting at the back. The lid's lip goes inside the walls.
+1. Press the lid on, starting at the back. The lid's lip goes inside the walls.
    Check that no wire is pinched along the edges and that no wire sits under a switch.
-3. Optional: stick the rubber feet into the four recesses underneath.
-4. Plug in and repeat the checks from step 8.4 with the lid on. The keys should click
-   cleanly and the plunger should press KEY.
-5. Pointer speed: set it in **KDE System Settings → Mouse & Touchpad → "Navigator
+2. Optional: stick the rubber feet into the four recesses underneath.
+3. Plug in and repeat the checks from step 8.4 with the lid on. The keys should click
+   cleanly.
+4. Pointer speed: set it in **KDE System Settings → Mouse & Touchpad → "Navigator
    Adapter" → Pointer speed** (the firmware CPI stays at the default 40).
 
 ---
 
 ## Later: re-flashing
 
-- **Easiest:** hold the KEY plunger (just behind the back-right key) while plugging in
-  USB, then run `make flash`.
-- **If that fails:** press BOOT0 and NRST through the two small holes in the deck with a
-  paper clip: hold BOOT0, tap NRST, release BOOT0.
+- Press BOOT0 and NRST through the two small holes in the deck behind the keys with a
+  paper clip: hold BOOT0, tap NRST, release BOOT0, then run `make flash`. (The onboard KEY,
+  used for bootmagic, sits under the front-right key in v3 and can't be reached.)
 
 ## Troubleshooting
 
@@ -197,5 +197,5 @@ wall. A 1 mm rib between them guides both.
 | A switch is loose in the lid | `choc_cut` is too big for your printer, or the plate around it is thicker than 1.2 mm: adjust and reprint the lid. |
 | Lid won't close | Wires or the cable coil are in the way. Re-route them flat over the boards. |
 | The deck flexes when you press keys | Set `deck_post_d` (e.g. 4) to add a post down to the floor between the keys; check it misses the wiring. |
-| A board rattles | Snap tab broke, or the board's size differs: measure it and fix `pill_w`/`pill_l` or `trrs_w`/`trrs_l`. |
+| A board rattles | BlackPill: a snap tab broke, or its size differs (`pill_w`/`pill_l`). Breakout: heat-stake the pegs, or check `trrs_mh`/`trrs_peg_d`. |
 | Core wobbles | Lower `core_clear`, or add tape inside the pocket. |

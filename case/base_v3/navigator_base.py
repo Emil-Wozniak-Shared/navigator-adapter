@@ -25,17 +25,18 @@ the TRRS cable is short and stays low. Everything fits the 130 x 55 mm ZSA pocke
 Nothing is loose:
   BlackPill   floor rails, side guides, two ledges over its back corners + USB-C in the
               back wall, two snap tabs over its front edge (same as v2)
-  breakout    corner pads, side guides, a back stop (takes the plug force), two snap
-              tabs over its front corners beside the jack
+  breakout    two pegs through its mounting holes, corner supports outside the pad
+              row, a back stop (takes the plug force), the divider rib
   keys        Choc v1 switches clip into the lid plate from above
   core        friction fit in its pocket + stop bar
-  lid         press-fit lip; a post under the deck between the keys takes key presses
+  lid         press-fit lip (optional post under the deck: deck_post_d)
+
+The onboard KEY and LEDs end up under the front-right key, so there is no KEY plunger
+(key_access=False): re-flash through the BOOT0/NRST holes.
 
 Parts (print without supports):
   base_bottom.stl        body: core pocket, plug bay, board mounts, USB-C opening
-  base_lid.stl           deck (flipped: flat top on the bed): 4 Choc cutouts, BOOT0/NRST/
-                         LED holes, KEY plunger guide, support post
-  base_key_plunger.stl   KEY plunger for this deck (flange down)
+  base_lid.stl           deck (flipped: flat top on the bed): 4 Choc cutouts, BOOT0/NRST holes
 """
 import importlib.util
 import sys
@@ -67,19 +68,33 @@ P.update(
     # BlackPill retention (as v2)
     ledge=1.0, ledge_v=(5.5, 8.0), snap_v=7.0,
     snap_t=1.0, snap_w=5.0, snap_root=0.6, hook=0.6,
-    board_front=2.0,      # room in front of both boards for their snap tabs
+    # Measured sizes (2026-11-29). BlackPill: WeAct's MiniF4x1Cx_V31_3D.step. Breakout: Adafruit's
+    # fab print. Choc: Kailh PG1350 drawing CPG135001D02-1. Keycaps: MBK listings.
+    pill_t=1.5,           # PCB 1.49
+    pill_parts_h=3.3,     # USB-C top 3.25 above the PCB; buttons 2.51; everything else <= 1.35
+    boot0_xy=(15.2, 2.4), nrst_xy=(15.2, -2.3),  # the two buttons near USB-C (which is which: not marked)
+    key_xy=(41.0, -1.9),  # KEY button: ends up under the B12 switch, so v3 has no KEY plunger
+    key_access=False,     # no KEY plunger / LED window (both under a key); re-flash with BOOT0 + NRST
+    trrs_l=17.3,          # breakout PCB along the jack axis (0.68")
+    trrs_w=17.8,          # breakout PCB across (0.70")
+    trrs_overhang=2.1,    # jack collar past the PCB's front edge
+    trrs_mh=(2.3, 6.35),  # mounting holes: from the front edge, +- from the centreline
+    trrs_mh_d=2.5,        # mounting hole diameter                                (MEASURE)
+    trrs_peg_d=2.1,       # pegs through the mounting holes
+    trrs_standoff=1.5,    # room for the solder tails of the pad row (back edge)
+    trrs_jack_h=5.0,      # jack top above the breakout PCB (6.5 overall - 1.6 PCB = 4.9)
+    plug_head=(11.0, 10.0),  # angled TRRS plug head: length out of the jack x width/height (≈)
+    board_front=2.0,      # room in front of both boards (snap tabs, jack collar)
     board_rib=1.0,        # divider rib between the two boards (guides both); boards sit fit + rib + fit apart
-    # breakout retention
-    trrs_snap_v=6.6,      # front snap tabs at +-this from the breakout's centreline (beside the jack)
-    trrs_snap_w=3.0,
     # Kailh Choc v1 (PG1350). Kailh publishes no full drawing: MEASURE before printing.
-    choc_cut=13.8,        # plate cutout (13.8-14.0 in common footprints)
-    choc_plate=1.2,       # plate thickness the clips expect
+    choc_cut=13.8,        # plate cutout (Kailh drawing: lower housing 13.80)
+    choc_plate=1.2,       # plate thickness (drawing: clip gap 1.30)
     choc_recess=1.6,      # recess under the plate around the cutout (per side)
-    choc_below=2.2,       # housing below the plate
-    choc_pin=3.0,         # pins below the housing (trim after soldering the wires)
+    choc_below=2.2,       # housing below the plate (drawing: 2.20)
+    choc_pin=3.0,         # pins below the housing (drawing: 3.00; plastic posts 2.65)
     choc_cap=(16.5, 17.5),   # keycap size along x, y (18 x 17 spacing)
-    choc_cap_h=7.5,       # keycap top above the plate top (≈)
+    choc_cap_h=7.5,       # keycap top above the plate top (≈; stem top is 4.6, MBK caps are ~4 tall)
+    choc_travel=3.0,      # total travel (drawing: 3.0 +0/-0.5)
     # Keys: (pin, action, dx from the core face, dy from the centreline); +y = user's left
     keys=(
         ("B15", "left click",   21.5, 9.0),
@@ -124,7 +139,8 @@ def derived(p, core_placed):
     d["trrs_z0"] = p["floor"] + p["trrs_standoff"]
     d["trrs_top"] = d["trrs_z0"] + p["trrs_t"]
     d["jack_z"] = d["trrs_top"] + p["trrs_jack_z"]
-    d["jack_top"] = d["trrs_top"] + 5.2
+    d["jack_top"] = d["trrs_top"] + p["trrs_jack_h"]
+    d["collar_x"] = d["jx"] - p["trrs_overhang"]      # front of the jack collar
     d["board_gap"] = (d["yT"] - p["trrs_w"] / 2) - (d["yP"] + p["pill_w"] / 2)
     # Choc v1
     d["plate_bot"] = p["deck_top"] - p["choc_plate"]
@@ -189,12 +205,15 @@ def base_bottom(p, d, core_placed):
     # ---- TRRS breakout on the floor (+y side), jack facing the core
     jx, tx1, tz0 = d["jx"], d["tx1"], d["trrs_z0"]
     tw = p["trrs_w"] / 2
-    for ax_, ay in ((jx + 1.5, yT - tw + 1.5), (jx + 1.5, yT + tw - 1.5),
-                    (tx1 - 1.5, yT - tw + 1.5), (tx1 - 1.5, yT + tw - 1.5)):
-        body += A.box(ax_ - 1.5, ay - 1.5, p["floor"] - 0.01, ax_ + 1.5, ay + 1.5, tz0)
+    mx, my = p["trrs_mh"]
+    for sgn in (-1, 1):
+        # front: a pad under each mounting hole and a peg through it (heat-stake the tip if it lifts)
+        body += A.cyl_z(jx + mx, yT + sgn * my, p["floor"] - 0.01, tz0 - p["floor"] + 0.01, 4.0)
+        body += A.cyl_z(jx + mx, yT + sgn * my, tz0, p["trrs_t"] + 0.8, p["trrs_peg_d"])
+        # back: narrow strips at the corners, outside the pad row (pads at +-6.35 +- 0.9)
+        ya, yb = sorted((yT + sgn * 7.5, yT + sgn * (tw - 0.2)))
+        body += A.box(tx1 - 3.0, ya, p["floor"] - 0.01, tx1, yb, tz0)
     body += A.box(tx1 + f, yT - 5, p["floor"] - 0.01, tx1 + f + 2.0, yT + 5, d["trrs_top"] + 1.0)      # back stop
-    body = _snap_tabs(p, body, jx - f, [yT - p["trrs_snap_v"], yT + p["trrs_snap_v"]], p["trrs_snap_w"],
-                      d["trrs_top"])
 
     # USB-C opening in the back wall
     slot = A.usb_slot(p, {"out_w": 2 * yP, "pill_z0": pz0})
@@ -247,13 +266,17 @@ def base_lid(p, d, core_placed):
     lid += ring.extrude(p["lid_lip_h"]).translate([0, 0, Hr - p["lid_lip_h"]])
 
     # BlackPill access: BOOT0 / NRST paper-clip holes, LED window, KEY plunger with guide tube
-    for k, dia in (("boot0_xy", p["poke_d"]), ("nrst_xy", p["poke_d"]), ("led_xy", p["led_d"])):
+    holes = [("boot0_xy", p["poke_d"]), ("nrst_xy", p["poke_d"])]
+    if p["key_access"]:
+        holes.append(("led_xy", p["led_d"]))
+    for k, dia in holes:
         x, y = pill_xy(p, d, p[k])
         lid -= A.cyl_z(x, y, Hr - 3, p["lid_t"] + 6, dia)
-    kx, ky = pill_xy(p, d, p["key_xy"])
-    _, tube_z0 = key_geom(p, d)
-    lid += A.cyl_z(kx, ky, tube_z0, Hr - tube_z0 + 0.01, p["key_hole_d"] + 2.4)
-    lid -= A.cyl_z(kx, ky, tube_z0 - 1, Hr - tube_z0 + p["lid_t"] + 2, p["key_hole_d"])
+    if p["key_access"]:
+        kx, ky = pill_xy(p, d, p["key_xy"])
+        _, tube_z0 = key_geom(p, d)
+        lid += A.cyl_z(kx, ky, tube_z0, Hr - tube_z0 + 0.01, p["key_hole_d"] + 2.4)
+        lid -= A.cyl_z(kx, ky, tube_z0 - 1, Hr - tube_z0 + p["lid_t"] + 2, p["key_hole_d"])
 
     # post down to the floor between the keys
     if p["deck_post_d"] > 0:
@@ -283,16 +306,31 @@ def pill_envelope(p, d):
 
 
 def trrs_envelope(p, d):
+    """Breakout PCB + jack body (6.4 wide, 14.2 long incl. the collar past the PCB edge)."""
     tw = p["trrs_w"] / 2
     return (A.box(d["jx"], d["yT"] - tw, d["trrs_z0"], d["tx1"], d["yT"] + tw, d["trrs_top"])
-            + A.box(d["jx"], d["yT"] - 3.5, d["trrs_top"], d["jx"] + 12, d["yT"] + 3.5, d["jack_top"]))
+            + A.box(d["collar_x"], d["yT"] - 3.2, d["trrs_top"], d["collar_x"] + 14.2, d["yT"] + 3.2, d["jack_top"]))
+
+
+def plug_envelopes(p, d):
+    """Angled TRRS plug heads: one in the breakout's jack, one at the core's face (side picked by the user)."""
+    hl, hw = p["plug_head"]
+    cx = d["collar_x"]
+    brk = A.box(cx - hl, d["yT"] - hw / 2, d["jack_z"] - hw / 2, cx, d["yT"] + hw / 2, d["jack_z"] + hw / 2)
+    # core plug: on the BlackPill side of the bay, low (jack height on the core unknown: assume 3-13 mm)
+    yc = d["yP"]
+    core = A.box(d["bay_x0"] + p["stop_t"], yc - hw / 2, 3.0, d["bay_x0"] + p["stop_t"] + hl, yc + hw / 2, 13.0)
+    return brk, core
 
 
 def pcb_slabs(p, d):
     """Just the two PCBs (the body's ledges and hooks are meant to reach over them)."""
     hw, tw = p["pill_w"] / 2, p["trrs_w"] / 2
-    return (A.box(d["px0"], d["yP"] - hw, d["pill_z0"], d["px1"], d["yP"] + hw, d["pill_top"])
-            + A.box(d["jx"], d["yT"] - tw, d["trrs_z0"], d["tx1"], d["yT"] + tw, d["trrs_top"]))
+    brk = A.box(d["jx"], d["yT"] - tw, d["trrs_z0"], d["tx1"], d["yT"] + tw, d["trrs_top"])
+    mx, my = p["trrs_mh"]
+    for sgn in (-1, 1):
+        brk -= A.cyl_z(d["jx"] + mx, d["yT"] + sgn * my, d["trrs_z0"] - 1, p["trrs_t"] + 2, p["trrs_mh_d"])
+    return A.box(d["px0"], d["yP"] - hw, d["pill_z0"], d["px1"], d["yP"] + hw, d["pill_top"]) + brk
 
 
 def choc_envelope(p, d, with_pins):
@@ -325,9 +363,11 @@ def main():
     out = HERE / "stl"
     out.mkdir(exist_ok=True)
     lid_print = lid.mirror([0, 0, 1]).translate([0, 0, p["deck_top"]])
-    parts = {"base_bottom": bottom, "base_lid": lid_print,
-             "base_key_plunger": base_key_plunger(p, d),
-             "base_assembly_preview": bottom + lid}
+    parts = {"base_bottom": bottom, "base_lid": lid_print, "base_assembly_preview": bottom + lid}
+    if p["key_access"]:
+        parts["base_key_plunger"] = base_key_plunger(p, d)
+    elif (out / "base_key_plunger.stl").exists():
+        (out / "base_key_plunger.stl").unlink()
     for name, m in parts.items():
         if m.status().name != "NoError" or m.is_empty():
             sys.exit(f"{name}: invalid geometry ({m.status()})")
@@ -354,16 +394,26 @@ def main():
     for pin, _w, dx, dy in p["keys"]:
         x, y = key_xy(d, dx, dy)
         if abs(kx - x) < p["choc_cap"][0] / 2 + 2.5 and abs(ky - y) < p["choc_cap"][1] / 2 + 2.5:
-            print(f"WARNING: KEY plunger at ({kx:.1f}, {ky:.1f}) is under/next to the {pin} keycap")
+            print(f"{'WARNING' if p['key_access'] else 'note'}: onboard KEY at ({kx:.1f}, {ky:.1f}) is under the "
+                  f"{pin} key{' (no plunger: re-flash with BOOT0 + NRST)' if not p['key_access'] else ''}")
+        for k in ("boot0_xy", "nrst_xy"):
+            bx, by = pill_xy(p, d, p[k])
+            if abs(bx - x) < p["choc_cap"][0] / 2 + 1 and abs(by - y) < p["choc_cap"][1] / 2 + 1:
+                print(f"WARNING: {k} hole is under the {pin} keycap")
     pill, trrs = pill_envelope(p, d), trrs_envelope(p, d)
     keys, keys_pins = choc_envelope(p, d, False), choc_envelope(p, d, True)
+    brk_plug, core_plug = plug_envelopes(p, d)
     for what, a, b in (("core/body", core, bottom), ("core/lid", core, lid), ("body/lid", bottom, lid),
+                       ("breakout plug/body", brk_plug, bottom), ("breakout plug/lid", brk_plug, lid),
+                       ("breakout plug/core", brk_plug, core), ("core plug/breakout plug", core_plug, brk_plug),
+                       ("core plug/body", core_plug, bottom), ("core plug/lid", core_plug, lid),
+                       ("core plug/BlackPill", core_plug, pill),
                        ("BlackPill/lid", pill, lid), ("breakout/lid", trrs, lid),
                        ("PCBs/body", pcb_slabs(p, d), bottom),
                        ("keys/core", keys, core), ("keys/body", keys, bottom),
                        ("keys/BlackPill", keys, pill), ("keys/breakout", keys, trrs)):
         hit = (a ^ b).volume()
-        print(f"{what:15s} overlap: {hit:.3f} mm³ {'OK' if hit < 0.5 else 'COLLISION'}")
+        print(f"{what:24s} overlap: {hit:.3f} mm³ {'OK' if hit < 0.5 else 'COLLISION'}")
     for what, top in (("BlackPill parts", d["pill_top"] + p["pill_parts_h"]), ("breakout jack", d["jack_top"])):
         print(f"{what:15s} top {top:.1f} mm: {d['choc_bot'] - top:.1f} mm under the Choc housings, "
               f"{d['pin_bot'] - top:.1f} mm under untrimmed pins")
@@ -371,6 +421,10 @@ def main():
         hit = (keys_pins ^ env).volume()
         if hit > 0.5:
             print(f"NOTE: untrimmed Choc pins reach the {what}: trim them after soldering")
+    pressed = d["cap_top"] - p["choc_travel"]
+    print(f"keycaps pressed: top {pressed:.1f} mm, {pressed - p['deck_top']:.1f} above the deck")
+    print(f"BOOT0/NRST holes at x = {pill_xy(p, d, p['boot0_xy'])[0]:.1f}; back keycaps end at "
+          f"x = {d['bay_x0'] + max(k[2] for k in p['keys']) + p['choc_cap'][0] / 2:.1f}")
     print(f"core top {d['core_top']:.1f} mm; deck {p['deck_top']:.1f} mm, keycaps ≈ {d['cap_top']:.1f} mm "
           f"({d['core_top'] - d['cap_top']:.1f} below the crown); jack centre {d['jack_z']:.1f} mm; "
           f"body {L:.1f} x {W:.1f} mm, {d['Wr']:.1f} wide behind the core")

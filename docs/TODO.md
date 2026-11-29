@@ -66,11 +66,14 @@ Legend: `[x]` done · `[ ]` open · **(blocker)** must be done before the Naviga
       the back, buttons at 23.6 mm
       (171 → 118 mm long); every board is held by clips/ledges, nothing loose
 - [x] Base v3 (`case/base_v3/`, 2026-11-29; v2 kept alongside): BlackPill and TRRS breakout side by side on the
-      floor, deck = plate for 4 Kailh Choc v1 keys (keycaps ≈ 24.5 mm, 4 mm below the crown), 116 × 47 × 17 mm (43.6 wide behind the core),
+      floor, deck = plate for 4 Kailh Choc v1 keys (keycaps ≈ 24.5 mm, 4 mm below the crown), 116 × 47 × 17 mm (43.8 wide behind the core),
       fits the 130 × 55 mm ZSA pocket. Replaces the 6×6 tact switches (30k–1M presses) with Choc v1 (≈50M)
 - [ ] Buy for v3: 4+ Kailh Choc v1, 4 Choc v1 1u keycaps, 10–15 cm TRRS cable with angled plugs
-- [ ] v3: measure a Choc switch (`choc_cut`, `choc_below`) and the KEY position; print-test the deck
-      (switch clips in the 1.2 mm recess), the breakout tabs/back stop, and both plugs in the 13 mm `plug_bay`
+- [x] v3 sizes from datasheets/CAD (2026-11-29): BlackPill from WeAct's STEP, breakout from Adafruit's fab
+      print, Choc from Kailh's drawing; all clearance checks pass. KEY/LEDs sit under a key → no plunger,
+      re-flash with BOOT0 + NRST; breakout now on pegs through its mounting holes
+- [ ] v3: measure the breakout's mounting holes (`trrs_mh_d`) and the cable's angled plug heads; print-test
+      the deck (switch clips in the 1.2 mm recess), the breakout pegs, and both plugs in the 13 mm `plug_bay`
 - [ ] (v2) Print-test the snap fits: BlackPill front tabs + back ledges, TRRS cradle hooks
       (check `trrs_jack_h`, `hook`, `snap_t`); check the angled plug clears the BlackPill
 - [ ] Test-fit the core in a printed pocket (print just the core end first); adjust `core_clear`
