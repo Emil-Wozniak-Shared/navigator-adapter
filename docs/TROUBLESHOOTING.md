@@ -31,7 +31,7 @@ rotation, code size, and 5 V I2C levels. This project targets STM32 for those re
 | Not in `lsusb` as `feed:4e41` | Re-flash. Try another cable or port. With BOOT0 still held, it stays in DFU. |
 | Enumerates, but the cursor doesn't move | 1) Pinout or power wrong; see [WIRING.md](WIRING.md). 2) No pull-ups: probe SCL/SDA, they should idle at 3.3 V. 3) Logic analyser on PB6/PB7: the bridge should ACK at `0x28`, and the sensor ID read should return `0x31`. 4) Lower `I2C1_CLOCK_SPEED`. |
 | Cursor moves, wrong direction | `#define NAVIGATOR_TRACKBALL_ROTATION 90/180/270` in `config.h`. |
-| Too fast / slow | `NAVIGATOR_TRACKBALL_CPI` (default 40, max 125, step 5), or libinput accel (`xinput`/compositor settings). |
+| Too fast / slow | Easiest: the desktop's pointer speed (KDE: System Settings → Mouse & Touchpad → "Navigator Adapter"; used on the tested setup). Or `NAVIGATOR_TRACKBALL_CPI` (default 40, max 125, step 5): raise it if motion looks steppy after slowing it down in the desktop. |
 | Drops out after a while | busdev recovers after errors; frequent dropouts point at signal integrity. Use stronger pull-ups (2.2 kΩ), lower the speed, or a shorter cable. |
 
 ## Debug output

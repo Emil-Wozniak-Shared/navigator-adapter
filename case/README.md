@@ -4,8 +4,10 @@ There are two variants:
 
 * **Standalone base**: one body that holds the **Navigator core**, a cable bay and the
   electronics. This makes a complete desk trackball. Two versions, each in its own folder:
-  * [`base_v2/`](base_v2/README.md) **current**: 118 mm, stacked electronics, clip-in boards,
-    buttons at 23.6 mm.
+  * [`base_v3/`](base_v3/README.md) **current**: 116 × 47 × 17 mm, fits the 130 × 55 mm ZSA
+    pocket. Boards side by side on the floor, 4 Kailh Choc v1 keys on the deck.
+  * [`base_v2/`](base_v2/README.md): 118 mm, stacked electronics, clip-in boards,
+    tact buttons at 23.6 mm.
   * [`base_v1/`](base_v1/README.md) superseded: 171 mm inline layout, kept for reference.
 * **Small case** (`adapter_case.py`): just the adapter box. The Navigator plugs in by cable.
 
@@ -14,7 +16,7 @@ Parametric, 3D-printable case for the BlackPill + TRRS breakout. The source is
 fetches the dependencies, so nothing needs installing.
 
 ```sh
-make case                          # small case + both bases (base_v1/, base_v2/)
+make case                          # small case + all bases (base_v1/, base_v2/, base_v3/)
 uv run case/adapter_case.py --list # all parameters + derived sizes
 ```
 

@@ -112,7 +112,12 @@ firmware enables the internal pull-ups.
 | B12 | Right click (`MS_BTN2`) | |
 | B13 | Middle click (`MS_BTN3`) | |
 | B14 | Hold to drag-scroll (`DRAG_SCROLL`) | |
-| B15 | Left click (`MS_BTN1`) | Same as KEY. On the standalone base this is the front-left button next to the ball. |
+| B15 | Left click (`MS_BTN1`) | Same as KEY. On the standalone base this is the front-left key next to the ball. |
+
+Any momentary switch works; the firmware doesn't care. Base v3 uses **Kailh Choc v1**
+(rated about 50M presses) because generic 6×6 tact switches are rated for only 30k–1M,
+which heavy clicking can wear out within months. Solder a wire to each of the switch's
+two pins: one to the pin above, one to GND.
 
 ## BlackPill notes
 

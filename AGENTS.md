@@ -18,7 +18,10 @@ Arch setup: qmk, arm-none-eabi-gcc, arm-none-eabi-newlib, dfu-util; run `qmk set
 Status: scaffold done and `make setup build` compiles (firmware/navigator_adapter, scripts/,
 docs/). i2c_scan bring-up passed (0x28 OK). Navigator WORKS (2026-11-28): debug and default keymaps,
 busdev state=4, sensor id 0x31, cursor moves. If transfers time out: power-cycle USB-C
-(docs/TROUBLESHOOTING.md). Next: tuning (docs/TODO.md §4).
+(docs/TROUBLESHOOTING.md). Tuning (2026-11-29): rotation default 0 is right, pointer speed set
+in KDE (firmware CPI stays 40). Case: base v3 (case/base_v3/, 4 Kailh Choc v1 keys, fits the
+130 x 55 mm ZSA pocket) is modelled but not printed yet. Next: buy parts, measure, test-print
+(docs/TODO.md §5).
 Keep docs/TODO.md current when finishing items.
 
 Background: my ErgoDox EZ ST build failed earlier in navigator_trackball.c with

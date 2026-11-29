@@ -65,10 +65,17 @@ Legend: `[x]` done · `[ ]` open · **(blocker)** must be done before the Naviga
       clipped under the lid above it, 24 × 36 mm cable bay with the buttons in a 2 × 2 grid, slim 25.6 mm box at
       the back, buttons at 23.6 mm
       (171 → 118 mm long); every board is held by clips/ledges, nothing loose
-- [ ] Print-test the snap fits: BlackPill front tabs + back ledges, TRRS cradle hooks
+- [x] Base v3 (`case/base_v3/`, 2026-11-29; v2 kept alongside): BlackPill and TRRS breakout side by side on the
+      floor, deck = plate for 4 Kailh Choc v1 keys (keycaps ≈ 24.5 mm, 4 mm below the crown), 116 × 47 × 17 mm (43.6 wide behind the core),
+      fits the 130 × 55 mm ZSA pocket. Replaces the 6×6 tact switches (30k–1M presses) with Choc v1 (≈50M)
+- [ ] Buy for v3: 4+ Kailh Choc v1, 4 Choc v1 1u keycaps, 10–15 cm TRRS cable with angled plugs
+- [ ] v3: measure a Choc switch (`choc_cut`, `choc_below`) and the KEY position; print-test the deck
+      (switch clips in the 1.2 mm recess), the breakout tabs/back stop, and both plugs in the 13 mm `plug_bay`
+- [ ] (v2) Print-test the snap fits: BlackPill front tabs + back ledges, TRRS cradle hooks
       (check `trrs_jack_h`, `hook`, `snap_t`); check the angled plug clears the BlackPill
 - [ ] Test-fit the core in a printed pocket (print just the core end first); adjust `core_clear`
-- [ ] Find the jack positions on the core's flat face; check the cable fits in the 24 mm bay (`bay_l`)
+- [ ] Find the jack positions on the core's flat face; check both angled plugs fit the plug bay
+      (v3: 13 mm `plug_bay`; v2: 24 mm `bay_l`)
 - [ ] Persist CPI in EEPROM (wear-leveling on F411 flash), if wanted
 - [ ] Upstream-friendly: report the `bool` init mismatch and the `keyboards/zsa/common` path to ZSA
 - [ ] Revisit the ErgoDox EZ build once the cause is confirmed (see TROUBLESHOOTING.md)

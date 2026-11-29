@@ -1,4 +1,6 @@
-# Standalone base (Navigator core + adapter) — v2 (current)
+# Standalone base (Navigator core + adapter) — v2 (superseded by [v3](../base_v3/README.md))
+
+Assembly guide: [ASSEMBLY.md](ASSEMBLY.md).
 
 Stacked layout: BlackPill lengthwise on the floor, TRRS breakout clipped under the lid
 above it, buttons at 23.6 mm. The earlier inline design is kept in [../base_v1](../base_v1/README.md).

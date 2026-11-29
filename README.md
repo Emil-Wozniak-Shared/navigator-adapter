@@ -77,14 +77,15 @@ See [Troubleshooting](docs/TROUBLESHOOTING.md) ("All transfers time out").
 ## Docs
 
 * **[instruction.md](instruction.md): start here, step-by-step what to do**
-* **[assemble.md](assemble.md): physical assembly of the case, buttons and core**
+* **[assemble.md](assemble.md): physical assembly of base v3 (core, keys, boards)**
 * [Architecture](docs/ARCHITECTURE.md): system, firmware stack, design decisions
 * [Wiring](docs/WIRING.md): TRRS → BlackPill, pull-ups, buttons
 * [Build & flash](docs/BUILD.md): commands, what setup touches, updating the modules
 * [TODO](docs/TODO.md): roadmap and open items
 * [Bring-up findings](docs/findings.md) ([PL](docs/ustalenia.md)): pinout measurement, 2026-11-28
 * [Troubleshooting](docs/TROUBLESHOOTING.md): build errors, bring-up, the ErgoDox failure
-* [Case](case/README.md): 3D-printable enclosure (`make case`)
+* [Case](case/README.md): 3D-printable enclosure and standalone bases (`make case`); current:
+  [base v3](case/base_v3/README.md), 116 × 47 × 17 mm with 4 Kailh Choc v1 keys
 
 ## Layout
 

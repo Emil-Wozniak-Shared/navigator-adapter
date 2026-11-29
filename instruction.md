@@ -2,8 +2,9 @@
 
 Work through the steps in order; each one ends with a check.
 
-Current state (2026-11-28): steps 1–5 are done. The TRRS pinout is confirmed, and the
-breadboard adapter passes `i2c_scan` (`Navigator bridge at 0x28: OK`). Next: step 6.
+Current state (2026-11-29): steps 1–6 are done. The Navigator works with the `default`
+firmware: the adapter enumerates as `feed:4e41`, the default rotation is right, and the
+pointer speed is set in KDE. Still to check: the KEY click. Next: step 7 (print base v3).
 
 ---
 
@@ -14,7 +15,9 @@ breadboard adapter passes `i2c_scan` (`Navigator bridge at 0x28: OK`). Next: ste
 - [ ] ZSA Navigator + one of its TRRS cables
 - [ ] Multimeter, soldering iron, thin wire
 - [ ] Prototyping extras: 2× 150–220 Ω resistors (series), 2× 4.7 kΩ resistors (pull-ups, required)
-- [ ] Optional: 3× 6×6 mm tact switches (right click, middle click, drag-scroll)
+- [ ] Optional: switches for left / right / middle click and drag-scroll. Base v3 uses
+      4× Kailh Choc v1 + Choc v1 keycaps (≈50M presses); generic 6×6 tact switches last
+      only 30k–1M presses
 - [ ] Optional: cheap USB logic analyser (makes debugging I2C much easier)
 
 ## 1. Prepare the software (once)
@@ -77,7 +80,7 @@ Follow [docs/wiring.svg](docs/wiring.svg). **USB unplugged while soldering and w
 
 - Don't solder pin headers. Solder wires straight into the holes and keep the tails under the board ≤ 2 mm (for the case).
 - Optional buttons: switch between **B15 / B12 / B13 / B14** and **G** (left / right / middle / drag-scroll).
-  On the standalone base they sit in the lid right behind the ball, at the height of the core's crown.
+  On the standalone base v3 they are 4 Choc v1 keys in the deck behind the ball, about 4 mm below its crown.
 - Fit the 4.7 kΩ pull-ups. They are confirmed to work; whether the Navigator has its own is untested.
 
 ✅ Check, before connecting the Navigator: USB on, measure the breakout pads. A ≈ 3.3 V, B/C ≈ 3.3 V (pull-ups), D = 0 V.
@@ -101,7 +104,7 @@ Follow [docs/wiring.svg](docs/wiring.svg). **USB unplugged while soldering and w
    | pull-ups `yes`, but `scan: nothing` | swap the B6 and B7 wires, retry |
    | still nothing | check VCC at the Navigator end, lower the I2C speed, ask Claude (bring logic analyser captures if you have them) |
 
-## 6. Flash the real firmware
+## 6. Flash the real firmware ✅ done (2026-11-28)
 
 ```sh
 make build flash        # or: qmk flash -kb handwired/navigator_adapter -km default
@@ -110,24 +113,32 @@ make monitor
 
 ✅ Check: rolling the ball moves the cursor; KEY or B15 = left click, B12 = right, B13 = middle, hold B14 + roll = scroll.
 
-Tuning, in `firmware/navigator_adapter/config.h`, then rebuild and flash:
-- Wrong direction: `#define NAVIGATOR_TRACKBALL_ROTATION 90` (or 180 / 270)
-- Speed: `#define NAVIGATOR_TRACKBALL_CPI 40` (5–125)
-- Scroll speed: `#define NAVIGATOR_SCROLL_DIVIDER 10` (lower = faster)
+Tuning:
+- Pointer speed: **in KDE**, System Settings → Mouse & Touchpad → "Navigator Adapter" →
+  Pointer speed (done 2026-11-29). Raise the firmware CPI only if motion gets steppy.
+- Scroll direction: KDE's "Invert scroll direction".
+- Firmware options, in `firmware/navigator_adapter/config.h`, then rebuild and flash:
+  - Wrong direction: `#define NAVIGATOR_TRACKBALL_ROTATION 90` (or 180 / 270). The default 0 is right on the tested unit.
+  - Speed: `#define NAVIGATOR_TRACKBALL_CPI 40` (5–125)
+  - Drag-scroll speed: `#define NAVIGATOR_SCROLL_DIVIDER 10` (lower = faster)
 
 ## 7. Print the case
 
 Choose one:
-- **Standalone base**: the Navigator core sits in the body, so it's a complete desk trackball.
-  Folder [`case/base_v2/`](case/base_v2/README.md): `base_bottom.stl` + `base_lid.stl` + `base_key_plunger.stl` (118 mm long; 49.5 mm wide at the ball, 36 mm at the bay, 25.6 mm at the back). Needs a short TRRS cable (10–15 cm) with angled plugs: the cable bay is only 24 mm long.
+- **Standalone base v3**: the Navigator core sits in the body, so it's a complete desk trackball.
+  Folder [`case/base_v3/`](case/base_v3/README.md): `base_bottom.stl` + `base_lid.stl` + `base_key_plunger.stl`
+  (116 × 47 × 17 mm; fits the 130 × 55 mm ZSA pocket). 4 Kailh Choc v1 keys in the deck.
+  Needs a short TRRS cable (10–15 cm) with angled plugs at both ends: the plug bay is 13 mm long.
   Print a test strip of the core end first and check the core drops in (`core_clear`).
+  (Base v2 in `case/base_v2/` is the older stacked version with tact switches.)
 - **Small case**: just the adapter box. Files `case_bottom.stl` + `case_lid.stl`.
 
 Details are in [case/README.md](case/README.md).
 
 1. With calipers, measure on your boards the values listed in [case/README.md → "MEASURE"](case/README.md):
    the button and LED positions, the USB-C height and the jack position. Edit `P` in `case/adapter_case.py`.
-2. `make case` regenerates the STLs (`case/stl/` for the small case, `case/base_v2/stl/` for the base).
+   For base v3, also measure a Choc switch (`choc_cut`, `choc_below` in `case/base_v3/navigator_base.py`).
+2. `make case` regenerates the STLs (`case/stl/` for the small case, `case/base_v3/stl/` for the base).
 3. Print the **lid first** as a test fit, then the bottom and the KEY plunger
    (`base_key_plunger.stl` for the base, `key_plunger.stl` for the small case)
    (PLA/PETG, 0.2 mm, no supports).
