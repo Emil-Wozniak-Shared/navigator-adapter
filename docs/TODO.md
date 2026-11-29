@@ -36,7 +36,8 @@ Legend: `[x]` done · `[ ]` open · **(blocker)** must be done before the Naviga
 ## 3. Bring-up
 
 - [x] Flash `i2c_scan`, run `qmk console`: `scan: 0x28`, `Navigator bridge at 0x28: OK` (no swap needed)
-- [ ] Flash the default firmware (`make build flash`). Check `lsusb` shows `feed:4e41` and the KEY button clicks.
+- [x] Flash the default firmware (`make build flash`); `lsusb` shows `feed:4e41 navigator-adapter Navigator Adapter` (2026-11-29)
+- [ ] Check the KEY button (A0) registers a click
 - [x] Connect the Navigator, check the cursor moves (2026-11-28, `debug` keymap: busdev `state=4`,
       `id=0x31 orient=0x30`, `timeouts=0`, `move x=.. y=..` reports while the ball rolls)
 - [x] Earlier all-timeout state (`ERR(-2)`) cleared by power-cycling USB-C; see TROUBLESHOOTING.md
@@ -47,8 +48,10 @@ Legend: `[x]` done · `[ ]` open · **(blocker)** must be done before the Naviga
 
 ## 4. Tuning
 
-- [ ] `NAVIGATOR_TRACKBALL_ROTATION` for natural orientation
-- [ ] CPI default; consider buttons for `NV_CPIU`/`NV_CPID`
+- [x] `NAVIGATOR_TRACKBALL_ROTATION` (2026-11-29): the default 0 gives the natural orientation, no change needed
+- [x] Cursor speed (2026-11-29): firmware CPI left at the default 40; speed lowered in KDE
+      (System Settings → Mouse & Touchpad → "Navigator Adapter" → Pointer speed). Raise CPI only if
+      motion gets steppy; `NV_CPIU`/`NV_CPID` buttons not needed
 - [ ] Try `I2C1_CLOCK_SPEED 400000`
 - [ ] Scroll feel: `NAVIGATOR_SCROLL_DIVIDER`, acceleration, invert flags
 
