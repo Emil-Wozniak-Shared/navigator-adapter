@@ -5,7 +5,8 @@ There are two variants:
 * **Standalone base**: one body that holds the **Navigator core**, a cable bay and the
   electronics. This makes a complete desk trackball. Two versions, each in its own folder:
   * [`base_v3/`](base_v3/README.md) **current**: 116 × 47 × 17 mm, fits the 130 × 55 mm ZSA
-    pocket. Boards side by side on the floor, 4 Kailh Choc v1 keys on the deck.
+    pocket. Boards side by side on the floor, 4 Kailh Choc v1 keys on the deck. Optional
+    riser on 4 adjustable M4 feet for use next to a tented keyboard.
   * [`base_v2/`](base_v2/README.md): 118 mm, stacked electronics, clip-in boards,
     tact buttons at 23.6 mm.
   * [`base_v1/`](base_v1/README.md) superseded: 171 mm inline layout, kept for reference.

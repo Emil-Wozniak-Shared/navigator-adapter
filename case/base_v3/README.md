@@ -117,3 +117,76 @@ switches and the boards, and overlaps between the core, body, lid, boards and ke
 on the breakout, and the KEY/BOOT0/NRST/LED positions on the BlackPill (see the
 [small case](../README.md#before-printing-measure)). The KEY plunger is 3 mm behind the
 back-right keycap; if the real KEY position differs, the script warns when they clash.
+
+## Riser with adjustable feet (for a tented keyboard)
+
+Next to a tented ErgoDox the ball sits too low. `navigator_riser.py` makes a block that the
+unchanged body drops into, standing on 4 M4 levelling feet. Turn a foot's cap to raise or
+lower that corner. Setting the feet differently tilts the base. Everything stays inside the
+130 × 55 mm pocket footprint.
+
+![Riser sections](riser_preview.png)
+
+```sh
+uv run case/base_v3/navigator_riser.py         # -> stl/riser.stl, riser_cap.stl, riser_assembly_preview.stl
+uv run case/base_v3/render_riser_preview.py    # -> riser_preview.png
+```
+
+With the defaults: **lift 22.5–29.9 mm**, so the ball crown is at **51.0–58.4 mm** (28.5 without
+the riser) and the keycaps at 47.0–54.4 mm. One mm of difference between the front and back
+feet tilts the base 0.64°; between left and right, 1.47°.
+
+### How it works
+
+* Each foot is an **M4 hex bolt** whose head is pressed into a printed knurled **cap**.
+  The bolt screws into an **M4 heat-set insert** pushed into the riser from below.
+* Above each insert a blind **tube** gives the bolt room to travel up. That travel is the
+  adjustment range (7.4 mm). Because the tube must fit inside the block, the riser can't be
+  thinner than about 17 mm, which sets the minimum lift.
+* On top of the riser, a 3 mm **lip** (open at the USB-C end) and 4 low **pegs** hold the body.
+  The pegs fit the body's rubber-foot recesses.
+
+| File | Print | Notes |
+| --- | --- | --- |
+| `riser.stl` | insert holes down on the bed | 15 % infill is fine; use ≥ 3 walls so the inserts have material around them |
+| `riser_cap.stl` | × 4, flat side down | hex pocket for the bolt head on top, Ø8 rubber-foot recess below |
+| `riser_assembly_preview.stl` | **don't print** | caps, riser and body at mid travel |
+
+### Assembly
+
+1. Melt the 4 inserts into the riser from below with a soldering iron (use an insert tip if you have one).
+2. Press an M4 × 16 hex bolt head-first into each cap. Use a drop of CA glue if it's loose, or
+   the caps fall off when you lift the base.
+3. Stick a Ø8 rubber foot under each cap and screw the feet in about halfway.
+4. Drop the body into the riser and adjust each foot until the base doesn't rock.
+5. If a foot creeps, add an M4 nut on the bolt as a jam nut against the riser. That needs at
+   least 3.2 mm of exposed bolt, so it raises the lowest setting.
+
+### Shopping list
+
+* 4 × M4 heat-set inserts (common size: 8.1 mm long, Ø5.6 hole). **Measure** the ones you buy.
+* 4 × M4 × 16 hex bolts (ISO 4017 / DIN 933, fully threaded)
+* 4 × Ø8 rubber feet (in addition to the body's own)
+
+### Parameters
+
+| Parameter | What | Default |
+| --- | --- | --- |
+| `riser_h` | block height (body sits on top) | 17 |
+| `riser_fit`, `riser_wall`, `riser_lip` | body-to-lip gap, lip wall, lip height | 0.3 / 2.0 / 3.0 |
+| `lip_open` | lip left out at the USB-C end | 15 |
+| `insert_d`, `insert_l` | insert hole Ø and insert length (**MEASURE**) | 5.6 / 8.1 |
+| `tube_d`, `tube_top` | bolt clearance tube, material left above it | 4.6 / 1.5 |
+| `min_engage` | how far the bolt must reach into the riser | 8.1 (through the insert) |
+| `bolt_af`, `bolt_head_h`, `hex_fit` | hex head and pocket fit | 7.0 / 2.8 / 0.1 |
+| `cap_d`, `cap_h` | cap size | 16 / 5 |
+| `foot_inset` | foot centre to the riser's edge | 5 |
+| `bolt_lengths` | stock lengths; the script picks the one with the most travel | 12–30 |
+
+The script prints the bolt to buy, the lift and crown range, the tip ratio (crown height
+over half the stance width; today's base is 1.15, the riser is 1.85–2.12, so push the
+ball gently sideways to check it doesn't tip), and the tilt per mm.
+
+**Too tall?** The lowest setting is fixed by `riser_h` ≈ insert + travel. If your thumb
+keys are below about 50 mm, shorter inserts (`insert_l`) or a smaller travel lower it.
+Otherwise move the feet onto ears outside the footprint so the bolts can pass through.

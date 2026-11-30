@@ -71,6 +71,12 @@ Legend: `[x]` done · `[ ]` open · **(blocker)** must be done before the Naviga
 - [ ] Buy for v3: 4+ Kailh Choc v1, 4 Choc v1 1u keycaps, 10–15 cm TRRS cable with angled plugs
 - [ ] v3: measure a Choc switch (`choc_cut`, `choc_below`) and the KEY position; print-test the deck
       (switch clips in the 1.2 mm recess), the breakout tabs/back stop, and both plugs in the 13 mm `plug_bay`
+- [x] v3 riser for the tented ErgoDox (`case/base_v3/navigator_riser.py`, 2026-11-30): 17 mm block on 4 M4
+      levelling feet inside the pocket footprint, ball crown 51.0–58.4 mm, tilt by setting the feet differently
+- [ ] Riser: measure the ErgoDox thumb-key height next to the base; if it is under ~50 mm this layout is too
+      tall (min crown 51 mm), so switch to feet on ears outside the footprint or a fixed riser
+- [ ] Riser: buy 4 M4 heat-set inserts (measure `insert_d`/`insert_l`), 4 M4 × 16 hex bolts (ISO 4017),
+      4 Ø8 rubber feet; print-test one insert hole + cap; check the body doesn't tip when the ball is pushed
 - [ ] (v2) Print-test the snap fits: BlackPill front tabs + back ledges, TRRS cradle hooks
       (check `trrs_jack_h`, `hook`, `snap_t`); check the angled plug clears the BlackPill
 - [ ] Test-fit the core in a printed pocket (print just the core end first); adjust `core_clear`
